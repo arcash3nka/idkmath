@@ -15,6 +15,8 @@ fs.copyFileSync(path.join(katex, "dist/katex.min.css"), path.join(dist, "katex/k
 for (const font of fs.readdirSync(path.join(katex, "dist/fonts")).filter((f) => f.endsWith(".woff2")))
   fs.copyFileSync(path.join(katex, "dist/fonts", font), path.join(dist, "katex/fonts", font))
 
+fs.cpSync(path.join(dir, "src/brand"), path.join(dist, "brand"), { recursive: true })
+
 // Шрифты сайта тоже свои: сборке не нужна сеть
 const fontsOut = path.join(dist, "fonts")
 fs.mkdirSync(path.join(fontsOut, "files"), { recursive: true })

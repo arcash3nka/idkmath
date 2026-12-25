@@ -1,11 +1,14 @@
 // Последний шаг сборки: проверяет ссылки и картинки, печатает все замечания разом.
+import fs from "node:fs"
+import nodePath from "node:path"
+import { fileURLToPath } from "node:url"
 import type { Element, Root } from "hast"
 import type { VFile } from "vfile"
 import { visit } from "unist-util-visit"
 import { issuesOf, type Issue } from "../../shared/issues"
 
 type Content = [Root, VFile][]
-type Ctx = { argv: { directory: string; serve?: boolean }; allSlugs: string[]; allFiles?: string[] }
+type Ctx = { argv: { directory: string; output: string; serve?: boolean }; allSlugs: string[]; allFiles?: string[] }
 
 const decode = (s: string) => {
   try {
@@ -108,7 +111,14 @@ export function StudReport() {
           })
         }
       }
-      return []
+      // Значок сайта и картинка для ссылок в мессенджерах
+      const brand = nodePath.join(nodePath.dirname(fileURLToPath(import.meta.url)), "brand")
+      const out = nodePath.join(ctx.argv.output, "static")
+      fs.mkdirSync(out, { recursive: true })
+      return fs.readdirSync(brand).map((file) => {
+        fs.copyFileSync(nodePath.join(brand, file), nodePath.join(out, file))
+        return nodePath.join(out, file)
+      })
     },
   }
 }

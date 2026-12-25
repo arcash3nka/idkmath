@@ -3,7 +3,7 @@ import { label, relative, subjectsOf, type PageData, type TocItem } from "../not
 
 type Component = (props: any) => any
 type FrameProps = {
-  componentData: { fileData: PageData; allFiles: PageData[] } & Record<string, unknown>
+  componentData: { fileData: PageData; allFiles: PageData[]; cfg: { pageTitle: string } } & Record<string, unknown>
   header: Component[]
   pageBody: Component
 }
@@ -46,17 +46,19 @@ function Note({ data, Content }: { data: FrameProps["componentData"]; Content: C
   const subject = subjectsOf(allFiles).find((s) => s.folder === note.subject)
   // Вопросы к экзамену листаются между собой, конспекты — между собой
   const exam = note.exam ? subject?.exam : undefined
-  const row = exam?.questions ?? subject?.notes ?? []
+  const row = exam?.all ?? subject?.notes ?? []
   const at = row.findIndex((n) => n.slug === page.slug)
   const previous = at > 0 ? row[at - 1] : undefined
   const next = at >= 0 ? row[at + 1] : undefined
   const parent = exam ?? subject
+  const part = exam && (note.kind === "ЗД" ? exam.tasks : exam.questions)
+  const place = part && `${label(note)}${note.kind === "ЗД" ? ` ${part.indexOf(page) + 1}` : ""} из ${part.length}`
   const self = page.slug.replace(/\/index$/, "")
   const backlinks = allFiles.filter((p) => p.slug !== page.slug && p.stud && p.links?.includes(self))
   const chapter = note.chapter?.replace(/^\d+\.\s*/, "")
   const meta = (
     exam
-      ? [`${label(note)} из ${row.length}`, note.section ?? chapter]
+      ? [place, note.section ?? chapter]
       : [label(note), chapter, formatDate(note.date)]
   ).filter(Boolean)
   const teacher =
@@ -144,12 +146,14 @@ export const StudFrame = {
   slots: ["header"],
   render({ componentData, header, pageBody: Content }: FrameProps) {
     const { fileData } = componentData
+    const home = relative(fileData.slug === "404" ? "index" : fileData.slug, "index")
     const isNote = fileData.stud && !/(^|\/)index$/.test(fileData.slug)
     return (
       <>
         <header class="bar">
-          <a class="site-name" href={relative(fileData.slug === "404" ? "index" : fileData.slug, "index")}>
-            Конспекты
+          <a class="site-name" href={home}>
+            <img src={`${home}static/icon.png`} alt="" width="32" height="32" />
+            {componentData.cfg.pageTitle}
           </a>
           <div class="bar-tools">
             {header.map((Item) => (

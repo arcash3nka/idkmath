@@ -3,12 +3,21 @@ import { toHtml } from "hast-util-to-html"
 import { KINDS } from "./note-name"
 import { EXAM_FOLDER, label, plural, relative, shortName, subjectsOf, teachersOf, type Exam, type PageData, type Subject } from "./notes"
 
-type Props = { fileData: PageData; allFiles: PageData[]; tree: unknown }
+type Props = { fileData: PageData; allFiles: PageData[]; tree: unknown; cfg: { pageTitle: string } }
 
 const count = (n: number) => `${n} ${plural(n, "конспект", "конспекта", "конспектов")}`
 const shortDate = new Intl.DateTimeFormat("ru", { day: "numeric", month: "long" })
 
 const questions = (n: number) => `${n} ${plural(n, "вопрос", "вопроса", "вопросов")}`
+const taskSets = (n: number) => `${n} ${plural(n, "тип задач", "типа задач", "типов задач")}`
+const examMeta = (exam: Exam) =>
+  [
+    exam.questions.length > 0 && questions(exam.questions.length),
+    exam.tasks.length > 0 && taskSets(exam.tasks.length),
+    dayOf(exam.date) && `экзамен ${dayOf(exam.date)}`,
+  ]
+    .filter(Boolean)
+    .join(", ")
 const dayOf = (value?: string) => {
   const date = value ? new Date(value) : undefined
   return date && !Number.isNaN(date.getTime()) ? shortDate.format(date) : undefined
@@ -27,16 +36,12 @@ const Progress = ({ notes }: { notes: PageData[] }) => (
 const ExamLink = ({ from, exam, title }: { from: string; exam: Exam; title: string }) => (
   <a class="exam-link" href={relative(from, exam.slug)}>
     <span class="exam-title">{title}</span>
-    <span class="exam-meta">
-      {[questions(exam.questions.length), dayOf(exam.date) && `экзамен ${dayOf(exam.date)}`]
-        .filter(Boolean)
-        .join(", ")}
-    </span>
-    <Progress notes={exam.questions} />
+    <span class="exam-meta">{examMeta(exam)}</span>
+    <Progress notes={exam.all} />
   </a>
 )
 
-const Home = ({ fileData, allFiles }: Props) => {
+const Home = ({ fileData, allFiles, cfg }: Props) => {
   const subjects = subjectsOf(allFiles)
   const recent = subjects
     .flatMap((subject) => subject.notes.map((note) => ({ subject, note })))
@@ -48,7 +53,13 @@ const Home = ({ fileData, allFiles }: Props) => {
     .slice(0, 6)
   return (
     <article class="home">
-      <h1>Конспекты</h1>
+      <header class="home-head">
+        <img src="./static/icon.png" alt="" width="88" height="88" />
+        <div>
+          <h1>{cfg.pageTitle}</h1>
+          <p>Конспекты лекций и практик, вопросы к экзаменам</p>
+        </div>
+      </header>
       <section class="continue" hidden>
         <h2>Продолжить</h2>
         <a class="continue-link">
@@ -176,6 +187,7 @@ const ExamPage = ({ fileData, allFiles, tree }: Props) => {
     const name = note.stud!.section ?? ""
     sections.set(name, [...(sections.get(name) ?? []), note])
   }
+  if (exam.tasks.length) sections.set("Практические задачи", exam.tasks)
   const about = fileData.stud ? toHtml(tree as never).trim() : ""
   return (
     <article class="exam">
@@ -183,13 +195,9 @@ const ExamPage = ({ fileData, allFiles, tree }: Props) => {
         {subject.title}
       </a>
       <h1>{exam.title}</h1>
-      <p class="exam-meta">
-        {[questions(exam.questions.length), dayOf(exam.date) && `экзамен ${dayOf(exam.date)}`]
-          .filter(Boolean)
-          .join(", ")}
-      </p>
-      <Progress notes={exam.questions} />
-      <a class="exam-start" href={relative(fileData.slug, exam.questions[0].slug)}>
+      <p class="exam-meta">{examMeta(exam)}</p>
+      <Progress notes={exam.all} />
+      <a class="exam-start" href={relative(fileData.slug, exam.all[0].slug)}>
         Начать с первого вопроса
       </a>
       {about && <div class="exam-about" dangerouslySetInnerHTML={{ __html: about }} />}
@@ -228,11 +236,11 @@ export function StudPages() {
     frame: "stud",
     match: ({ slug }: { slug: string }) => isIndex(slug),
     // Страницы для папок без index.md появляются сами
-    generate: ({ content }: { content: [unknown, { data: PageData }][] }) => {
+    generate: ({ content, cfg }: { content: [unknown, { data: PageData }][]; cfg: { pageTitle: string } }) => {
       const pages = content.map(([, file]) => file.data)
       const have = new Set(pages.map((page) => page.slug))
       const subjects = subjectsOf([...pages])
-      return [{ slug: "index", title: "Конспекты" }, ...subjects, ...subjects.flatMap((s) => s.exam ?? [])]
+      return [{ slug: "index", title: cfg.pageTitle }, ...subjects, ...subjects.flatMap((s) => s.exam ?? [])]
         .filter((page) => !have.has(page.slug))
         .map(({ slug, title }) => ({ slug, title, data: {} }))
     },

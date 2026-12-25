@@ -14,7 +14,8 @@ a { color: var(--accent); }
   height: 3.5rem; padding: 0 clamp(1rem, 4vw, 2.5rem); margin: 0;
   background: var(--page); border-bottom: 1px solid var(--line);
 }
-.site-name { color: var(--ink); font-weight: 600; text-decoration: none; background: none; }
+.site-name { display: flex; align-items: center; gap: .65rem; color: var(--ink); font-weight: 600; text-decoration: none; background: none; }
+.site-name img { border-radius: 7px; margin: 0; }
 .site-name:hover { color: var(--accent); }
 .bar-tools { display: flex; align-items: center; gap: .5rem; }
 
@@ -89,6 +90,9 @@ a { color: var(--accent); }
 .backlinks a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 /* ── главная и предмет ── */
+.home-head { display: flex; align-items: center; gap: 1.25rem; }
+.home-head img { flex: none; margin: 0; border-radius: 16px; }
+.home-head p { margin: .4rem 0 0; color: var(--ink-2); line-height: 1.45; }
 .page-list h1 { margin: 0; }
 .page-list h2 { margin: 3rem 0 .75rem; font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
 .page-list ul, .page-list ol { list-style: none; margin: 0; padding: 0; }
@@ -124,6 +128,8 @@ a { color: var(--accent); }
 .subject-about { margin: .9rem 0 0; color: var(--ink-2); }
 .subject > .progress { margin-top: 1.5rem; }
 .notes a { display: grid; grid-template-columns: 2.25rem 1fr auto; gap: .5rem; padding: .85rem 0; line-height: 1.45; }
+.notes a:has(> .note-number:empty) { grid-template-columns: 1fr auto; }
+.note-number:empty { display: none; }
 .note-number { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .note-done { visibility: hidden; color: var(--good); font-size: .875rem; }
 .is-done .note-done { visibility: visible; }
@@ -150,5 +156,7 @@ a { color: var(--accent); }
 
 @media (max-width: 600px) {
   .sheet { padding-top: 2rem; }
+  .home-head { gap: 1rem; }
+  .home-head img { width: 72px; height: 72px; border-radius: 14px; }
   .around { gap: 1rem; font-size: .9375rem; }
 }

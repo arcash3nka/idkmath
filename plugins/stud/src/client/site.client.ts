@@ -49,7 +49,9 @@ function paint() {
         ? "Все вопросы отмечены, пройти заново"
         : at === 0
           ? "Начать с первого вопроса"
-          : `Продолжить с вопроса ${$(".note-number", rows[at])!.textContent || at + 1}`
+          : $(".note-number", rows[at])!.textContent
+            ? `Продолжить с вопроса ${$(".note-number", rows[at])!.textContent}`
+            : `Продолжить: ${textOf($(".note-title > span", rows[at]))}`
   }
   const section = $(".continue")
   if (section && last) {

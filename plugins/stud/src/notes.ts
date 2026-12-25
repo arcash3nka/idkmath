@@ -31,7 +31,15 @@ export type PageData = {
   stud?: StudData
 }
 
-export type Exam = { slug: string; title: string; date?: string; questions: PageData[] }
+/** questions — вопросы, tasks — задачники «ЗД …»; листаются и считаются вместе: all */
+export type Exam = {
+  slug: string
+  title: string
+  date?: string
+  questions: PageData[]
+  tasks: PageData[]
+  all: PageData[]
+}
 export type Subject = {
   folder: string
   slug: string
@@ -101,8 +109,8 @@ export function subjectsOf(pages: PageData[]): Subject[] {
     byFolder.set(folder, subject)
     if (page.stud!.exam) {
       const slug = `${page.slug.split("/").slice(0, 2).join("/")}/index`
-      subject.exam ??= { slug, title: EXAM_TITLE, questions: [] }
-      subject.exam.questions.push(page)
+      subject.exam ??= { slug, title: EXAM_TITLE, questions: [], tasks: [], all: [] }
+      subject.exam[page.stud!.kind === "ЗД" ? "tasks" : "questions"].push(page)
     } else subject.notes.push(page)
   }
   for (const subject of byFolder.values()) {
@@ -110,6 +118,8 @@ export function subjectsOf(pages: PageData[]): Subject[] {
     if (subject.exam) {
       const exam = subject.exam
       exam.questions.sort(compareNotes)
+      exam.tasks.sort(compareNotes)
+      exam.all = [...exam.questions, ...exam.tasks]
       const own = pages.find((p) => p.slug === exam.slug && p.relativePath && p.stud)
       if (own?.frontmatter?.title) exam.title = own.frontmatter.title
       exam.date = own?.stud?.date
@@ -128,6 +138,7 @@ export function subjectsOf(pages: PageData[]): Subject[] {
 }
 
 export const label = (note: StudData): string => {
+  if (note.exam && note.kind === "ЗД") return "Задачи"
   if (note.exam) return note.number === undefined ? "Вопрос" : `Вопрос ${note.number}`
   const kind = note.kind && KINDS[note.kind]?.one
   return [kind, kind ? note.number : undefined].filter((x) => x !== undefined).join(" ")

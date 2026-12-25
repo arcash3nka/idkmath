@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 # Чтобы добавить конспект или предмет, этот файл менять не нужно.
 configuration:
-  pageTitle: Конспекты
+  pageTitle: idkMath
   enableSPA: true
   enablePopovers: false
   prefetch: off
@@ -12,6 +12,9 @@ configuration:
     - .obsidian
     - .trash
     - "**/.DS_Store"
+    # значок и картинку для ссылок кладёт plugins/stud (src/brand), а не Quartz
+    - icon.png
+    - og-image.png
   theme:
     fontOrigin: local
     typography:
