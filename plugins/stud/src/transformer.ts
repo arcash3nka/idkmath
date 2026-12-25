@@ -11,7 +11,7 @@ import { addIssue } from "../../shared/issues"
 import { renderMath } from "../../shared/math"
 import { parseNoteName } from "./note-name"
 import { h } from "preact"
-import { relative, type StudData, type TocItem } from "./notes"
+import { EXAM_FOLDER, EXAM_TITLE, relative, type StudData, type TocItem } from "./notes"
 import { styles } from "./styles"
 import client from "./client/site.client.ts"
 
@@ -54,6 +54,10 @@ function sourceOf(nodes: { position?: any }[], file: VFile): string {
   return String(file.value).slice(start, end).replace(/<[^>]+>|\*\*|`/g, "").trim()
 }
 
+/** «> **Вопрос 28.** Описание алгоритма. В файле разобрано…» → «Описание алгоритма.» */
+export const questionOf = (source: string): string | undefined =>
+  source.match(/^>\s*\*\*Вопрос \d+\.\*\*\s*(.+?\.)(?=\s|$)/m)?.[1]
+
 function describe(tree: MdRoot, file: VFile) {
   const data = file.data as Record<string, any>
   const relativePath = String(data.relativePath).normalize("NFC")
@@ -61,6 +65,7 @@ function describe(tree: MdRoot, file: VFile) {
   const subject = parts.length > 1 ? parts[0] : undefined
   const stem = parts.at(-1)!.replace(/\.md$/, "")
   const name = parseNoteName(stem, subject)
+  const inExam = parts.length === 3 && parts[1] === EXAM_FOLDER
   const props = (data.frontmatter ??= {})
   const ownTitle = props.title && props.title !== file.stem
 
@@ -72,7 +77,7 @@ function describe(tree: MdRoot, file: VFile) {
     if (!ownTitle) title = sourceOf(heading.children, file) || title
     tree.children.splice(first, 1)
   }
-  props.title = title.replace(/\$/g, "") || (subject ?? "Конспекты")
+  props.title = title.replace(/\$/g, "") || (inExam ? EXAM_TITLE : (subject ?? "Конспекты"))
 
   const text = (value: unknown) => (value === undefined || value === null ? undefined : String(value))
   const order = props.order === undefined || props.order === null ? undefined : Number(props.order)
@@ -88,6 +93,9 @@ function describe(tree: MdRoot, file: VFile) {
     order: Number.isNaN(order) ? undefined : order,
     titleHtml: inlineMath(title || props.title),
     chapter: text(props["Глава"]),
+    exam: inExam && stem !== "index",
+    section: text(props["Раздел"]),
+    question: inExam ? questionOf(String(file.value)) : undefined,
     date: text(props["Дата"]),
     toc: [],
   } satisfies StudData

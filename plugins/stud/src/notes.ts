@@ -12,6 +12,12 @@ export type StudData = {
   order?: number
   titleHtml: string
   chapter?: string
+  /** вопрос к экзамену: лежит в подпапке «Экзамен» */
+  exam?: boolean
+  /** подзаголовок в списке вопросов, свойство «Раздел» */
+  section?: string
+  /** формулировка вопроса из строки «> **Вопрос 28.** …» */
+  question?: string
   date?: string
   toc: TocItem[]
 }
@@ -25,7 +31,22 @@ export type PageData = {
   stud?: StudData
 }
 
-export type Subject = { folder: string; slug: string; title: string; description?: string; notes: PageData[] }
+export type Exam = { slug: string; title: string; date?: string; questions: PageData[] }
+export type Subject = {
+  folder: string
+  slug: string
+  title: string
+  description?: string
+  /** чьи лекции и практики: свойства «Лектор» и «Практик» в index.md предмета */
+  lecturer?: string
+  tutor?: string
+  notes: PageData[]
+  exam?: Exam
+}
+
+/** Подпапка предмета, из которой получается раздел «Вопросы к экзамену» */
+export const EXAM_FOLDER = "Экзамен"
+export const EXAM_TITLE = "Вопросы к экзамену"
 
 const kindRank = (kind?: string) => {
   const rank = Object.keys(KINDS).indexOf(kind ?? "")
@@ -46,6 +67,24 @@ export function compareNotes(a: PageData, b: PageData): number {
 
 const isNote = (page: PageData) => page.stud?.subject !== undefined && !page.slug.endsWith("/index")
 
+const nameOf = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : undefined)
+
+/** «Чухнов Антон Сергеевич» → «Чухнов А. С.» */
+export const shortName = (name: string) => {
+  const [last, ...rest] = name.split(/\s+/)
+  return [last, ...rest.map((part) => `${part[0]}.`)].join("\u00a0")
+}
+
+/** Подписи «Лекции: …», «Практики: …»; один человек — одной строкой */
+export function teachersOf(subject: Subject): { role: string; name: string }[] {
+  const { lecturer, tutor } = subject
+  if (lecturer && lecturer === tutor) return [{ role: "Лекции и практики", name: lecturer }]
+  return [
+    ...(lecturer ? [{ role: "Лекции", name: lecturer }] : []),
+    ...(tutor ? [{ role: "Практики", name: tutor }] : []),
+  ]
+}
+
 let cache: { from: unknown; subjects: Subject[] } | undefined
 
 export function subjectsOf(pages: PageData[]): Subject[] {
@@ -59,16 +98,29 @@ export function subjectsOf(pages: PageData[]): Subject[] {
       title: folder,
       notes: [],
     }
-    subject.notes.push(page)
     byFolder.set(folder, subject)
+    if (page.stud!.exam) {
+      const slug = `${page.slug.split("/").slice(0, 2).join("/")}/index`
+      subject.exam ??= { slug, title: EXAM_TITLE, questions: [] }
+      subject.exam.questions.push(page)
+    } else subject.notes.push(page)
   }
   for (const subject of byFolder.values()) {
     subject.notes.sort(compareNotes)
+    if (subject.exam) {
+      const exam = subject.exam
+      exam.questions.sort(compareNotes)
+      const own = pages.find((p) => p.slug === exam.slug && p.relativePath && p.stud)
+      if (own?.frontmatter?.title) exam.title = own.frontmatter.title
+      exam.date = own?.stud?.date
+    }
     const index = pages.find((p) => p.slug === subject.slug && p.relativePath && p.stud)
     if (!index) continue
     const { title, description } = index.frontmatter ?? {}
     if (title && title !== "index") subject.title = title
     if (typeof description === "string") subject.description = description
+    subject.lecturer = nameOf(index.frontmatter?.["Лектор"])
+    subject.tutor = nameOf(index.frontmatter?.["Практик"])
   }
   const subjects = [...byFolder.values()].sort((a, b) => collator.compare(a.title, b.title))
   cache = { from: pages, subjects }
@@ -76,6 +128,7 @@ export function subjectsOf(pages: PageData[]): Subject[] {
 }
 
 export const label = (note: StudData): string => {
+  if (note.exam) return note.number === undefined ? "Вопрос" : `Вопрос ${note.number}`
   const kind = note.kind && KINDS[note.kind]?.one
   return [kind, kind ? note.number : undefined].filter((x) => x !== undefined).join(" ")
 }

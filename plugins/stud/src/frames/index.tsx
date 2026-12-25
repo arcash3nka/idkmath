@@ -44,25 +44,46 @@ function Note({ data, Content }: { data: FrameProps["componentData"]; Content: C
   const { fileData: page, allFiles } = data
   const note = page.stud!
   const subject = subjectsOf(allFiles).find((s) => s.folder === note.subject)
-  const at = subject?.notes.findIndex((n) => n.slug === page.slug) ?? -1
-  const previous = at > 0 ? subject!.notes[at - 1] : undefined
-  const next = at >= 0 ? subject!.notes[at + 1] : undefined
+  // Вопросы к экзамену листаются между собой, конспекты — между собой
+  const exam = note.exam ? subject?.exam : undefined
+  const row = exam?.questions ?? subject?.notes ?? []
+  const at = row.findIndex((n) => n.slug === page.slug)
+  const previous = at > 0 ? row[at - 1] : undefined
+  const next = at >= 0 ? row[at + 1] : undefined
+  const parent = exam ?? subject
   const self = page.slug.replace(/\/index$/, "")
   const backlinks = allFiles.filter((p) => p.slug !== page.slug && p.stud && p.links?.includes(self))
-  const meta = [label(note), note.chapter?.replace(/^\d+\.\s*/, ""), formatDate(note.date)].filter(Boolean)
+  const chapter = note.chapter?.replace(/^\d+\.\s*/, "")
+  const meta = (
+    exam
+      ? [`${label(note)} из ${row.length}`, note.section ?? chapter]
+      : [label(note), chapter, formatDate(note.date)]
+  ).filter(Boolean)
+  const teacher =
+    note.kind === "ЛЕК" && subject?.lecturer
+      ? `Лектор: ${subject.lecturer}`
+      : note.kind === "ПР" && subject?.tutor
+        ? `Преподаватель практики: ${subject.tutor}`
+        : undefined
   const classes = [page.frontmatter?.cssclasses ?? []].flat().join(" ")
 
   return (
     <div class="sheet">
-      <main class={`note ${classes}`} data-note={note.key} data-subject={subject?.title}>
+      <main
+        class={`note ${classes}`}
+        data-note={note.key}
+        data-subject={subject?.title}
+        data-exam={exam ? "" : undefined}
+      >
         <header class="note-head">
-          {subject && (
-            <a class="note-subject" href={relative(page.slug, subject.slug)}>
-              {subject.title}
+          {subject && parent && (
+            <a class="note-subject" href={relative(page.slug, parent.slug)}>
+              {exam ? `${subject.title}: ${exam.title.toLowerCase()}` : subject.title}
             </a>
           )}
           <h1 dangerouslySetInnerHTML={{ __html: note.titleHtml }} />
           {meta.length > 0 && <p class="note-meta">{meta.join(" · ")}</p>}
+          {teacher && <p class="note-meta note-teacher">{teacher}</p>}
         </header>
         {note.toc.length > 1 && (
           <details class="toc-inline">
@@ -73,7 +94,7 @@ function Note({ data, Content }: { data: FrameProps["componentData"]; Content: C
         <Content {...data} />
         <footer class="note-foot">
           <button type="button" class="mark" aria-pressed="false">
-            Отметить изученным
+            {exam ? "Отметить: знаю" : "Отметить изученным"}
           </button>
           {(previous || next) && (
             <nav class="around" aria-label="Соседние конспекты">

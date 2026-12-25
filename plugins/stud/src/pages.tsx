@@ -1,19 +1,39 @@
 // Главная и страница предмета: один вид страниц, «index» и «<предмет>/index».
+import { toHtml } from "hast-util-to-html"
 import { KINDS } from "./note-name"
-import { label, plural, relative, subjectsOf, type PageData, type Subject } from "./notes"
+import { EXAM_FOLDER, label, plural, relative, shortName, subjectsOf, teachersOf, type Exam, type PageData, type Subject } from "./notes"
 
 type Props = { fileData: PageData; allFiles: PageData[]; tree: unknown }
 
 const count = (n: number) => `${n} ${plural(n, "конспект", "конспекта", "конспектов")}`
 const shortDate = new Intl.DateTimeFormat("ru", { day: "numeric", month: "long" })
 
-const Progress = ({ subject }: { subject: Subject }) => (
-  <span class="progress" data-progress={JSON.stringify(subject.notes.map((n) => n.stud!.key))}>
+const questions = (n: number) => `${n} ${plural(n, "вопрос", "вопроса", "вопросов")}`
+const dayOf = (value?: string) => {
+  const date = value ? new Date(value) : undefined
+  return date && !Number.isNaN(date.getTime()) ? shortDate.format(date) : undefined
+}
+
+const Progress = ({ notes }: { notes: PageData[] }) => (
+  <span class="progress" data-progress={JSON.stringify(notes.map((n) => n.stud!.key))}>
     <span class="progress-track">
       <span class="progress-fill" />
     </span>
-    <span class="progress-text">0 из {subject.notes.length}</span>
+    <span class="progress-text">0 из {notes.length}</span>
   </span>
+)
+
+/** Вход в вопросы: на главной и на странице предмета */
+const ExamLink = ({ from, exam, title }: { from: string; exam: Exam; title: string }) => (
+  <a class="exam-link" href={relative(from, exam.slug)}>
+    <span class="exam-title">{title}</span>
+    <span class="exam-meta">
+      {[questions(exam.questions.length), dayOf(exam.date) && `экзамен ${dayOf(exam.date)}`]
+        .filter(Boolean)
+        .join(", ")}
+    </span>
+    <Progress notes={exam.questions} />
+  </a>
 )
 
 const Home = ({ fileData, allFiles }: Props) => {
@@ -36,6 +56,17 @@ const Home = ({ fileData, allFiles }: Props) => {
           <span class="continue-place" />
         </a>
       </section>
+      {subjects.some((subject) => subject.exam) && (
+        <section>
+          <h2>Подготовка к экзамену</h2>
+          <div class="exams">
+            {subjects.map(
+              (subject) =>
+                subject.exam && <ExamLink from={fileData.slug} exam={subject.exam} title={subject.title} />,
+            )}
+          </div>
+        </section>
+      )}
       <section>
         <h2>Предметы</h2>
         <ul class="subjects">
@@ -44,7 +75,14 @@ const Home = ({ fileData, allFiles }: Props) => {
               <a href={relative(fileData.slug, subject.slug)}>
                 <span class="subject-title">{subject.title}</span>
                 <span class="subject-count">{count(subject.notes.length)}</span>
-                <Progress subject={subject} />
+                {teachersOf(subject).length > 0 && (
+                  <span class="subject-teachers">
+                    {teachersOf(subject)
+                      .map(({ role, name }, i) => `${i ? role.toLowerCase() : role}: ${shortName(name)}`)
+                      .join(", ")}
+                  </span>
+                )}
+                <Progress notes={subject.notes} />
               </a>
             </li>
           ))}
@@ -97,7 +135,18 @@ const SubjectPage = ({ fileData, allFiles }: Props) => {
     <article class="subject">
       <h1>{subject.title}</h1>
       {subject.description && <p class="subject-about">{subject.description}</p>}
-      <Progress subject={subject} />
+      {teachersOf(subject).length > 0 && (
+        <dl class="teachers">
+          {teachersOf(subject).map(({ role, name }) => (
+            <div>
+              <dt>{role}</dt>
+              <dd>{name}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <Progress notes={subject.notes} />
+      {subject.exam && <ExamLink from={fileData.slug} exam={subject.exam} title={subject.exam.title} />}
       {[...groups].map(([name, notes]) => (
         <section>
           {(name || groups.size > 1) && <h2>{name || "Другие заметки"}</h2>}
@@ -118,7 +167,58 @@ const SubjectPage = ({ fileData, allFiles }: Props) => {
   )
 }
 
-const isIndex = (slug: string) => slug === "index" || /^[^/]+\/index$/.test(slug)
+const ExamPage = ({ fileData, allFiles, tree }: Props) => {
+  const subject = subjectsOf(allFiles).find((s) => s.exam?.slug === fileData.slug)
+  if (!subject?.exam) return <article class="exam" />
+  const { exam } = subject
+  const sections = new Map<string, PageData[]>()
+  for (const note of exam.questions) {
+    const name = note.stud!.section ?? ""
+    sections.set(name, [...(sections.get(name) ?? []), note])
+  }
+  const about = fileData.stud ? toHtml(tree as never).trim() : ""
+  return (
+    <article class="exam">
+      <a class="note-subject" href={relative(fileData.slug, subject.slug)}>
+        {subject.title}
+      </a>
+      <h1>{exam.title}</h1>
+      <p class="exam-meta">
+        {[questions(exam.questions.length), dayOf(exam.date) && `экзамен ${dayOf(exam.date)}`]
+          .filter(Boolean)
+          .join(", ")}
+      </p>
+      <Progress notes={exam.questions} />
+      <a class="exam-start" href={relative(fileData.slug, exam.questions[0].slug)}>
+        Начать с первого вопроса
+      </a>
+      {about && <div class="exam-about" dangerouslySetInnerHTML={{ __html: about }} />}
+      {[...sections].map(([name, notes]) => (
+        <section>
+          {name && <h2>{name}</h2>}
+          <ol class="notes">
+            {notes.map((note) => (
+              <li data-note={note.stud!.key}>
+                <a href={relative(fileData.slug, note.slug)}>
+                  <span class="note-number">{note.stud!.number ?? ""}</span>
+                  <span class="note-title">
+                    <span dangerouslySetInnerHTML={{ __html: note.stud!.titleHtml }} />
+                    {note.stud!.question && <small>{note.stud!.question}</small>}
+                  </span>
+                  <span class="note-done">знаю</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </article>
+  )
+}
+
+const examSlug = `/${EXAM_FOLDER.toLowerCase()}/index`
+const isExam = (slug: string) => slug.split("/").length === 3 && slug.endsWith(examSlug)
+const isIndex = (slug: string) => slug === "index" || /^[^/]+\/index$/.test(slug) || isExam(slug)
 
 export function StudPages() {
   return {
@@ -131,10 +231,14 @@ export function StudPages() {
     generate: ({ content }: { content: [unknown, { data: PageData }][] }) => {
       const pages = content.map(([, file]) => file.data)
       const have = new Set(pages.map((page) => page.slug))
-      return [{ slug: "index", title: "Конспекты" }, ...subjectsOf([...pages])]
+      const subjects = subjectsOf([...pages])
+      return [{ slug: "index", title: "Конспекты" }, ...subjects, ...subjects.flatMap((s) => s.exam ?? [])]
         .filter((page) => !have.has(page.slug))
         .map(({ slug, title }) => ({ slug, title, data: {} }))
     },
-    body: () => (props: Props) => (props.fileData.slug === "index" ? <Home {...props} /> : <SubjectPage {...props} />),
+    body: () => (props: Props) => {
+      const Page = props.fileData.slug === "index" ? Home : isExam(props.fileData.slug) ? ExamPage : SubjectPage
+      return <Page {...props} />
+    },
   }
 }

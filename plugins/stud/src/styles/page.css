@@ -67,6 +67,8 @@ a { color: var(--accent); }
 }
 .note-meta { margin: .9rem 0 0; color: var(--ink-2); font-size: .9375rem; }
 
+.note-teacher { margin-top: .2rem; }
+
 /* ── низ конспекта ── */
 .note-foot { margin-top: 4.5rem; }
 .mark, .transfer button {
@@ -97,6 +99,12 @@ a { color: var(--accent); }
 .subjects a { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1.5rem; padding: 1.15rem 0; }
 .subject-title { font-size: 1.125rem; font-weight: 500; }
 .subject-count { color: var(--ink-2); font-size: .9375rem; }
+.subject-teachers { grid-column: 1 / -1; color: var(--ink-2); font-size: .9375rem; line-height: 1.45; }
+.teachers { margin: 1rem 0 0; }
+.teachers div { display: flex; flex-wrap: wrap; gap: 0 .5rem; line-height: 1.6; }
+.teachers dt { font-weight: 400; color: var(--ink-2); }
+.teachers dt::after { content: ":"; }
+.teachers dd { margin: 0; }
 .subjects .progress { grid-column: 1 / -1; }
 .subjects a:hover .subject-title, .recent a:hover .recent-title, .notes a:hover .note-title { color: var(--accent); }
 .progress { display: flex; align-items: center; gap: 1rem; color: var(--ink-2); font-size: .875rem; }
@@ -119,6 +127,26 @@ a { color: var(--accent); }
 .note-number { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .note-done { visibility: hidden; color: var(--good); font-size: .875rem; }
 .is-done .note-done { visibility: visible; }
+
+/* ── вопросы к экзамену ── */
+.exams { display: grid; gap: .75rem; }
+.exam-link { display: grid; gap: .3rem; padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--ink); text-decoration: none; font-weight: 400; }
+.exam-link:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.exam-link:hover .exam-title { color: var(--accent); }
+.exam-title { font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+.exam-meta { margin: 0; color: var(--ink-2); font-size: .9375rem; }
+.exam-link .progress { margin-top: .35rem; }
+.subject > .exam-link { margin-top: 1.75rem; }
+.exam .note-subject { display: inline-block; margin-bottom: .5rem; }
+.exam > .exam-meta { margin: .9rem 0 1.5rem; }
+.exam-start { display: inline-block; margin-top: 1.75rem; padding: .75rem 1.25rem; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-weight: 500; text-decoration: none; }
+.exam-start:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); color: var(--accent-ink); }
+.exam-start + section, .exam-about + section { margin-top: 2.25rem; }
+.exam-about { margin-top: 2rem; line-height: 1.6; }
+.exam-about p { margin: 0 0 .85rem; }
+.exam-about blockquote { margin: 0 0 .85rem; padding: 0 0 0 1rem; border-left: 2px solid var(--line); color: var(--ink-2); }
+.exam-about strong { font-weight: 600; color: inherit; }
+.note-title small { display: block; margin-top: .2rem; color: var(--ink-2); font-size: .875rem; line-height: 1.45; }
 
 @media (max-width: 600px) {
   .sheet { padding-top: 2rem; }

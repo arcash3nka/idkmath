@@ -32,9 +32,24 @@ function paint() {
 
   const mark = $(".mark")
   if (mark) {
-    const ready = !!done[$(".note")!.dataset.note!]
+    const note = $(".note")!
+    const ready = !!done[note.dataset.note!]
+    const [on, off] = "exam" in note.dataset ? ["Знаю", "Отметить: знаю"] : ["Изучено", "Отметить изученным"]
     mark.setAttribute("aria-pressed", String(ready))
-    mark.textContent = ready ? "Изучено" : "Отметить изученным"
+    mark.textContent = ready ? on : off
+  }
+  // «Начать» ведёт к первому вопросу, который ещё не отмечен
+  const start = $<HTMLAnchorElement>(".exam-start")
+  if (start) {
+    const rows = $$(".exam li[data-note]")
+    const at = rows.findIndex((row) => !done[row.dataset.note!])
+    start.href = $<HTMLAnchorElement>("a", rows[Math.max(at, 0)])!.href
+    start.textContent =
+      at === -1
+        ? "Все вопросы отмечены, пройти заново"
+        : at === 0
+          ? "Начать с первого вопроса"
+          : `Продолжить с вопроса ${$(".note-number", rows[at])!.textContent || at + 1}`
   }
   const section = $(".continue")
   if (section && last) {
