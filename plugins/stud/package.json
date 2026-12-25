@@ -1,0 +1,27 @@
+{
+  "name": "stud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Страницы сайта конспектов: главная, предмет, шапка, оглавление, прогресс, формулы и проверки",
+  "exports": {
+    ".": "./dist/index.js",
+    "./components": "./dist/components/index.js",
+    "./frames": "./dist/frames/index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "quartz": {
+    "name": "stud",
+    "displayName": "Конспекты",
+    "category": ["transformer", "emitter", "pageType"],
+    "quartzVersion": ">=5.6.0",
+    "defaultOrder": 90,
+    "frames": {
+      "StudFrame": { "displayName": "Страница сайта конспектов" }
+    }
+  }
+}

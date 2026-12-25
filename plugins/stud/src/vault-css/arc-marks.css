@@ -1,0 +1,112 @@
+/* ==========================================================================
+   ARC MARKS — цветные маркеры типов утверждений
+
+   Заменяет <font color="#aecfff">Определение</font> на <span class="m-def">.
+   Цвета собраны здесь: поменял в одном месте — поменялось во всех файлах.
+
+   Работает и в заголовке (### <span class="m-def">Определение 1.1</span> НОД),
+   и в цитате (><span class="m-def">Определение</span> НОД).
+
+   ПОЧЕМУ ЦВЕТА СВОИ, А НЕ ИЗ arc-core:
+   это отдельная семантическая шкала — она должна быть мягче и спокойнее
+   общей палитры, потому что маркеры стоят в тексте плотно, по нескольку
+   штук на экран. Голубой определения (#AECFFF) намеренно бледнее, чем
+   --arc-blue. Значения взяты из твоих же конспектов по дискретке,
+   чтобы старые файлы с <font color="#aecfff"> и новые с class="m-def"
+   выглядели одинаково.
+   ========================================================================== */
+
+.m-def,
+.m-thm,
+.m-cor,
+.m-stm,
+.m-alg,
+.m-note,
+.m-ex,
+.m-law,
+.m-voc {
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+/* Определение — голубой */
+.m-def  { color: #AECFFF !important; }
+
+/* Теорема — фиолетовый */
+.m-thm  { color: #C3B1EF !important; }
+
+/* Следствие — сине-сиреневый. Родственно теореме по смыслу (следует из неё),
+   поэтому цвет из той же холодной части спектра, но заметно светлее. */
+.m-cor  { color: #B4BEFE !important; }
+
+/* Утверждение / Лемма — розовый */
+.m-stm  { color: #FF5FAA !important; }
+
+/* Алгоритм — зелёный */
+.m-alg  { color: #8FE3A6 !important; }
+
+/* Замечание — жёлтый */
+.m-note { color: #FFD98F !important; }
+
+/* Пример — коралловый. Раньше был бирюзовый, но он сливался с палитрой
+   ink-ocean, где заголовки сами сине-бирюзовые. Тёплый цвет выделяется. */
+.m-ex   { color: #FF9E7D !important; }
+
+/* Закон / Формула — оранжевый */
+.m-law  { color: #FFAE7B !important; }
+
+/* Лексика / грамматика (язык) — бирюзовый. Не пересекается с m-thm/m-cor
+   (те холоднее, сдвинуты в сине-фиолетовую сторону), не сливается
+   с m-alg (тот более "салатовый" зелёный). */
+.m-voc  { color: #7FE0D8 !important; }
+
+
+/* --------------------------------------------------------------------------
+   Светлая тема — те же цвета, но затемнённые до читаемого контраста
+   -------------------------------------------------------------------------- */
+.theme-light .m-def  { color: #3E77C4 !important; }
+.theme-light .m-thm  { color: #7B5BC4 !important; }
+.theme-light .m-cor  { color: #5A6BC4 !important; }
+.theme-light .m-stm  { color: #D42C77 !important; }
+.theme-light .m-alg  { color: #2E9B57 !important; }
+.theme-light .m-note { color: #C08A00 !important; }
+.theme-light .m-ex   { color: #C2593A !important; }
+.theme-light .m-law  { color: #C4632B !important; }
+.theme-light .m-voc  { color: #128C82 !important; }
+
+
+/* --------------------------------------------------------------------------
+   Маркер в цитате: слева цветная полоса в тон маркеру.
+   Даёт визуальный блок без callout-синтаксиса — удобно для лекций.
+   -------------------------------------------------------------------------- */
+.markdown-preview-view blockquote:has(.m-def)  { border-left-color: #AECFFF !important; }
+.markdown-preview-view blockquote:has(.m-thm)  { border-left-color: #C3B1EF !important; }
+.markdown-preview-view blockquote:has(.m-cor)  { border-left-color: #B4BEFE !important; }
+.markdown-preview-view blockquote:has(.m-stm)  { border-left-color: #FF5FAA !important; }
+.markdown-preview-view blockquote:has(.m-alg)  { border-left-color: #8FE3A6 !important; }
+.markdown-preview-view blockquote:has(.m-note) { border-left-color: #FFD98F !important; }
+.markdown-preview-view blockquote:has(.m-ex)   { border-left-color: #FF9E7D !important; }
+.markdown-preview-view blockquote:has(.m-law)  { border-left-color: #FFAE7B !important; }
+.markdown-preview-view blockquote:has(.m-voc)  { border-left-color: #7FE0D8 !important; }
+
+.markdown-preview-view blockquote:has(.m-def),
+.markdown-preview-view blockquote:has(.m-thm),
+.markdown-preview-view blockquote:has(.m-cor),
+.markdown-preview-view blockquote:has(.m-stm),
+.markdown-preview-view blockquote:has(.m-alg),
+.markdown-preview-view blockquote:has(.m-note),
+.markdown-preview-view blockquote:has(.m-ex),
+.markdown-preview-view blockquote:has(.m-law),
+.markdown-preview-view blockquote:has(.m-voc) {
+	border-left-width: 3px !important;
+	padding-left: 14px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Статусы готовности (для банка билетов и планов подготовки)
+   Пишется как: `готово` / `шатко` / `не знаю` в обратных кавычках
+   -------------------------------------------------------------------------- */
+.st-ok   { color: #8FE3A6 !important; font-weight: 700; }
+.st-mid  { color: #FFD98F !important; font-weight: 700; }
+.st-bad  { color: #FF7B7B !important; font-weight: 700; }

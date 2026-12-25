@@ -1,0 +1,22 @@
+{
+  "name": "viz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Блоки ```viz: пошаговые плееры и рисунки",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "quartz": {
+    "name": "viz",
+    "displayName": "Плееры viz",
+    "category": "transformer",
+    "quartzVersion": ">=5.6.0",
+    "defaultOrder": 45
+  }
+}

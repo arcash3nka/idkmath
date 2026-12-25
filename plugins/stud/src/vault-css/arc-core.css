@@ -1,0 +1,407 @@
+/* ==========================================================================
+   ARC CORE — ядро: единая палитра для всех остальных arc-файлов
+
+   Единственное место, где заданы цвета. Поменял оттенок здесь — он
+   меняется везде: текст, хайлайтер, цитаты, ссылки, код, фоны, карточки.
+
+   22 цвета:
+     red · coral · orange · peach · amber · sand · olive · lime · green · mint
+     teal · cyan · sky · blue · indigo · lavender · purple · berry · pink · rose
+     slate · gray · plum · sage
+
+   Для каждой группы классов — своя переменная (--c-bold, --c-mark…), чтобы
+   bold-purple, mark-amber и quote-teal на одном файле не дрались друг с другом.
+   Файл сгенерирован; правила, которые красят, — в arc-colors.css.
+   ========================================================================== */
+
+:root {
+	--arc-red:       #f38ba8;
+	--arc-coral:     #ff9e8a;
+	--arc-orange:    #fab387;
+	--arc-peach:     #ffc9a0;
+	--arc-amber:     #f9e2af;
+	--arc-sand:      #e6d3a3;
+	--arc-olive:     #b8c77a;
+	--arc-lime:      #c9e88a;
+	--arc-green:     #a6e3a1;
+	--arc-mint:      #9de8c7;
+	--arc-teal:      #94e2d5;
+	--arc-cyan:      #89dceb;
+	--arc-sky:       #9fd8ff;
+	--arc-blue:      #89b4fa;
+	--arc-indigo:    #b4befe;
+	--arc-lavender:  #c8b6ff;
+	--arc-purple:    #cba6f7;
+	--arc-berry:     #e083b9;
+	--arc-pink:      #f5c2e7;
+	--arc-rose:      #eba0ac;
+	--arc-slate:     #a3b1c6;
+	--arc-gray:      #9399b2;
+	--arc-plum:      #d9a8e6;
+	--arc-sage:      #a9d89a;
+
+	--arc-bg:       #1e1e2e;
+	--arc-bg-2:     #181825;
+	--arc-surface:  #313244;
+	--arc-surface-2:#45475a;
+	--arc-text:     #cdd6f4;
+	--arc-text-dim: #a6adc8;
+
+	--arc-radius:   12px;
+	--arc-radius-s: 8px;
+	--arc-gap:      10px;
+
+	--arc-tint:      22%;
+	--arc-tint-soft: 12%;
+}
+
+/* ── Светлая тема ─────────────────────────────────────────────────────────── */
+.theme-light {
+	--arc-red:       #d20f39;
+	--arc-coral:     #e8553e;
+	--arc-orange:    #fe640b;
+	--arc-peach:     #d9731f;
+	--arc-amber:     #df8e1d;
+	--arc-sand:      #a8873c;
+	--arc-olive:     #6b7a1f;
+	--arc-lime:      #6a9f24;
+	--arc-green:     #40a02b;
+	--arc-mint:      #1f9e6e;
+	--arc-teal:      #179299;
+	--arc-cyan:      #04a5e5;
+	--arc-sky:       #1a8fd6;
+	--arc-blue:      #1e66f5;
+	--arc-indigo:    #7287fd;
+	--arc-lavender:  #6a4fd6;
+	--arc-purple:    #8839ef;
+	--arc-berry:     #b0306f;
+	--arc-pink:      #ea76cb;
+	--arc-rose:      #e64553;
+	--arc-slate:     #4f5d73;
+	--arc-gray:      #6c6f85;
+	--arc-plum:      #9a4fb0;
+	--arc-sage:      #4f8a3c;
+
+	--arc-bg:       #eff1f5;
+	--arc-bg-2:     #e6e9ef;
+	--arc-surface:  #dce0e8;
+	--arc-surface-2:#ccd0da;
+	--arc-text:     #4c4f69;
+	--arc-text-dim: #6c6f85;
+	--arc-tint:      18%;
+	--arc-tint-soft: 10%;
+}
+
+/* ══ КАРТЫ ЦВЕТОВ ═══════════════════════════════════════════════════════════ */
+
+/* ── Точечные: t-, h-, tile- */
+.t-red, .h-red, .tile-red { --c: var(--arc-red); }
+.t-coral, .h-coral, .tile-coral { --c: var(--arc-coral); }
+.t-orange, .h-orange, .tile-orange { --c: var(--arc-orange); }
+.t-peach, .h-peach, .tile-peach { --c: var(--arc-peach); }
+.t-amber, .h-amber, .tile-amber { --c: var(--arc-amber); }
+.t-sand, .h-sand, .tile-sand { --c: var(--arc-sand); }
+.t-olive, .h-olive, .tile-olive { --c: var(--arc-olive); }
+.t-lime, .h-lime, .tile-lime { --c: var(--arc-lime); }
+.t-green, .h-green, .tile-green { --c: var(--arc-green); }
+.t-mint, .h-mint, .tile-mint { --c: var(--arc-mint); }
+.t-teal, .h-teal, .tile-teal { --c: var(--arc-teal); }
+.t-cyan, .h-cyan, .tile-cyan { --c: var(--arc-cyan); }
+.t-sky, .h-sky, .tile-sky { --c: var(--arc-sky); }
+.t-blue, .h-blue, .tile-blue { --c: var(--arc-blue); }
+.t-indigo, .h-indigo, .tile-indigo { --c: var(--arc-indigo); }
+.t-lavender, .h-lavender, .tile-lavender { --c: var(--arc-lavender); }
+.t-purple, .h-purple, .tile-purple { --c: var(--arc-purple); }
+.t-berry, .h-berry, .tile-berry { --c: var(--arc-berry); }
+.t-pink, .h-pink, .tile-pink { --c: var(--arc-pink); }
+.t-rose, .h-rose, .tile-rose { --c: var(--arc-rose); }
+.t-slate, .h-slate, .tile-slate { --c: var(--arc-slate); }
+.t-gray, .h-gray, .tile-gray { --c: var(--arc-gray); }
+.t-plum, .h-plum, .tile-plum { --c: var(--arc-plum); }
+.t-sage, .h-sage, .tile-sage { --c: var(--arc-sage); }
+
+/* ── Жирный на весь файл: bold- */
+.bold-red { --c-bold: var(--arc-red); }
+.bold-coral { --c-bold: var(--arc-coral); }
+.bold-orange { --c-bold: var(--arc-orange); }
+.bold-peach { --c-bold: var(--arc-peach); }
+.bold-amber { --c-bold: var(--arc-amber); }
+.bold-sand { --c-bold: var(--arc-sand); }
+.bold-olive { --c-bold: var(--arc-olive); }
+.bold-lime { --c-bold: var(--arc-lime); }
+.bold-green { --c-bold: var(--arc-green); }
+.bold-mint { --c-bold: var(--arc-mint); }
+.bold-teal { --c-bold: var(--arc-teal); }
+.bold-cyan { --c-bold: var(--arc-cyan); }
+.bold-sky { --c-bold: var(--arc-sky); }
+.bold-blue { --c-bold: var(--arc-blue); }
+.bold-indigo { --c-bold: var(--arc-indigo); }
+.bold-lavender { --c-bold: var(--arc-lavender); }
+.bold-purple { --c-bold: var(--arc-purple); }
+.bold-berry { --c-bold: var(--arc-berry); }
+.bold-pink { --c-bold: var(--arc-pink); }
+.bold-rose { --c-bold: var(--arc-rose); }
+.bold-slate { --c-bold: var(--arc-slate); }
+.bold-gray, .bold-grey { --c-bold: var(--arc-gray); }
+.bold-plum { --c-bold: var(--arc-plum); }
+.bold-sage { --c-bold: var(--arc-sage); }
+
+/* ── Курсив: ital- */
+.ital-red { --c-ital: var(--arc-red); }
+.ital-coral { --c-ital: var(--arc-coral); }
+.ital-orange { --c-ital: var(--arc-orange); }
+.ital-peach { --c-ital: var(--arc-peach); }
+.ital-amber { --c-ital: var(--arc-amber); }
+.ital-sand { --c-ital: var(--arc-sand); }
+.ital-olive { --c-ital: var(--arc-olive); }
+.ital-lime { --c-ital: var(--arc-lime); }
+.ital-green { --c-ital: var(--arc-green); }
+.ital-mint { --c-ital: var(--arc-mint); }
+.ital-teal { --c-ital: var(--arc-teal); }
+.ital-cyan { --c-ital: var(--arc-cyan); }
+.ital-sky { --c-ital: var(--arc-sky); }
+.ital-blue { --c-ital: var(--arc-blue); }
+.ital-indigo { --c-ital: var(--arc-indigo); }
+.ital-lavender { --c-ital: var(--arc-lavender); }
+.ital-purple { --c-ital: var(--arc-purple); }
+.ital-berry { --c-ital: var(--arc-berry); }
+.ital-pink { --c-ital: var(--arc-pink); }
+.ital-rose { --c-ital: var(--arc-rose); }
+.ital-slate { --c-ital: var(--arc-slate); }
+.ital-gray { --c-ital: var(--arc-gray); }
+.ital-plum { --c-ital: var(--arc-plum); }
+.ital-sage { --c-ital: var(--arc-sage); }
+
+/* ── Хайлайтер: mark- */
+.mark-red { --c-mark: var(--arc-red); }
+.mark-coral { --c-mark: var(--arc-coral); }
+.mark-orange { --c-mark: var(--arc-orange); }
+.mark-peach { --c-mark: var(--arc-peach); }
+.mark-amber { --c-mark: var(--arc-amber); }
+.mark-sand { --c-mark: var(--arc-sand); }
+.mark-olive { --c-mark: var(--arc-olive); }
+.mark-lime { --c-mark: var(--arc-lime); }
+.mark-green { --c-mark: var(--arc-green); }
+.mark-mint { --c-mark: var(--arc-mint); }
+.mark-teal { --c-mark: var(--arc-teal); }
+.mark-cyan { --c-mark: var(--arc-cyan); }
+.mark-sky { --c-mark: var(--arc-sky); }
+.mark-blue { --c-mark: var(--arc-blue); }
+.mark-indigo { --c-mark: var(--arc-indigo); }
+.mark-lavender { --c-mark: var(--arc-lavender); }
+.mark-purple { --c-mark: var(--arc-purple); }
+.mark-berry { --c-mark: var(--arc-berry); }
+.mark-pink { --c-mark: var(--arc-pink); }
+.mark-rose { --c-mark: var(--arc-rose); }
+.mark-slate { --c-mark: var(--arc-slate); }
+.mark-gray { --c-mark: var(--arc-gray); }
+.mark-plum { --c-mark: var(--arc-plum); }
+.mark-sage { --c-mark: var(--arc-sage); }
+
+/* ── Цитаты: quote- */
+.quote-red { --c-quote: var(--arc-red); }
+.quote-coral { --c-quote: var(--arc-coral); }
+.quote-orange { --c-quote: var(--arc-orange); }
+.quote-peach { --c-quote: var(--arc-peach); }
+.quote-amber { --c-quote: var(--arc-amber); }
+.quote-sand { --c-quote: var(--arc-sand); }
+.quote-olive { --c-quote: var(--arc-olive); }
+.quote-lime { --c-quote: var(--arc-lime); }
+.quote-green { --c-quote: var(--arc-green); }
+.quote-mint { --c-quote: var(--arc-mint); }
+.quote-teal { --c-quote: var(--arc-teal); }
+.quote-cyan { --c-quote: var(--arc-cyan); }
+.quote-sky { --c-quote: var(--arc-sky); }
+.quote-blue { --c-quote: var(--arc-blue); }
+.quote-indigo { --c-quote: var(--arc-indigo); }
+.quote-lavender { --c-quote: var(--arc-lavender); }
+.quote-purple { --c-quote: var(--arc-purple); }
+.quote-berry { --c-quote: var(--arc-berry); }
+.quote-pink { --c-quote: var(--arc-pink); }
+.quote-rose { --c-quote: var(--arc-rose); }
+.quote-slate { --c-quote: var(--arc-slate); }
+.quote-gray { --c-quote: var(--arc-gray); }
+.quote-plum { --c-quote: var(--arc-plum); }
+.quote-sage { --c-quote: var(--arc-sage); }
+
+/* ── Ссылки: link- */
+.link-red { --c-link: var(--arc-red); }
+.link-coral { --c-link: var(--arc-coral); }
+.link-orange { --c-link: var(--arc-orange); }
+.link-peach { --c-link: var(--arc-peach); }
+.link-amber { --c-link: var(--arc-amber); }
+.link-sand { --c-link: var(--arc-sand); }
+.link-olive { --c-link: var(--arc-olive); }
+.link-lime { --c-link: var(--arc-lime); }
+.link-green { --c-link: var(--arc-green); }
+.link-mint { --c-link: var(--arc-mint); }
+.link-teal { --c-link: var(--arc-teal); }
+.link-cyan { --c-link: var(--arc-cyan); }
+.link-sky { --c-link: var(--arc-sky); }
+.link-blue { --c-link: var(--arc-blue); }
+.link-indigo { --c-link: var(--arc-indigo); }
+.link-lavender { --c-link: var(--arc-lavender); }
+.link-purple { --c-link: var(--arc-purple); }
+.link-berry { --c-link: var(--arc-berry); }
+.link-pink { --c-link: var(--arc-pink); }
+.link-rose { --c-link: var(--arc-rose); }
+.link-slate { --c-link: var(--arc-slate); }
+.link-gray { --c-link: var(--arc-gray); }
+.link-plum { --c-link: var(--arc-plum); }
+.link-sage { --c-link: var(--arc-sage); }
+
+/* ── Код и блоки кода: code- */
+.code-red { --c-code: var(--arc-red); }
+.code-coral { --c-code: var(--arc-coral); }
+.code-orange { --c-code: var(--arc-orange); }
+.code-peach { --c-code: var(--arc-peach); }
+.code-amber { --c-code: var(--arc-amber); }
+.code-sand { --c-code: var(--arc-sand); }
+.code-olive { --c-code: var(--arc-olive); }
+.code-lime { --c-code: var(--arc-lime); }
+.code-green { --c-code: var(--arc-green); }
+.code-mint { --c-code: var(--arc-mint); }
+.code-teal { --c-code: var(--arc-teal); }
+.code-cyan { --c-code: var(--arc-cyan); }
+.code-sky { --c-code: var(--arc-sky); }
+.code-blue { --c-code: var(--arc-blue); }
+.code-indigo { --c-code: var(--arc-indigo); }
+.code-lavender { --c-code: var(--arc-lavender); }
+.code-purple { --c-code: var(--arc-purple); }
+.code-berry { --c-code: var(--arc-berry); }
+.code-pink { --c-code: var(--arc-pink); }
+.code-rose { --c-code: var(--arc-rose); }
+.code-slate { --c-code: var(--arc-slate); }
+.code-gray { --c-code: var(--arc-gray); }
+.code-plum { --c-code: var(--arc-plum); }
+.code-sage { --c-code: var(--arc-sage); }
+
+/* ── Все заголовки одним цветом: head- */
+.head-red { --c-head: var(--arc-red); }
+.head-coral { --c-head: var(--arc-coral); }
+.head-orange { --c-head: var(--arc-orange); }
+.head-peach { --c-head: var(--arc-peach); }
+.head-amber { --c-head: var(--arc-amber); }
+.head-sand { --c-head: var(--arc-sand); }
+.head-olive { --c-head: var(--arc-olive); }
+.head-lime { --c-head: var(--arc-lime); }
+.head-green { --c-head: var(--arc-green); }
+.head-mint { --c-head: var(--arc-mint); }
+.head-teal { --c-head: var(--arc-teal); }
+.head-cyan { --c-head: var(--arc-cyan); }
+.head-sky { --c-head: var(--arc-sky); }
+.head-blue { --c-head: var(--arc-blue); }
+.head-indigo { --c-head: var(--arc-indigo); }
+.head-lavender { --c-head: var(--arc-lavender); }
+.head-purple { --c-head: var(--arc-purple); }
+.head-berry { --c-head: var(--arc-berry); }
+.head-pink { --c-head: var(--arc-pink); }
+.head-rose { --c-head: var(--arc-rose); }
+.head-slate { --c-head: var(--arc-slate); }
+.head-gray { --c-head: var(--arc-gray); }
+.head-plum { --c-head: var(--arc-plum); }
+.head-sage { --c-head: var(--arc-sage); }
+
+/* ── Акцент заметки: accent- */
+.accent-red { --c-accent: var(--arc-red); }
+.accent-coral { --c-accent: var(--arc-coral); }
+.accent-orange { --c-accent: var(--arc-orange); }
+.accent-peach { --c-accent: var(--arc-peach); }
+.accent-amber { --c-accent: var(--arc-amber); }
+.accent-sand { --c-accent: var(--arc-sand); }
+.accent-olive { --c-accent: var(--arc-olive); }
+.accent-lime { --c-accent: var(--arc-lime); }
+.accent-green { --c-accent: var(--arc-green); }
+.accent-mint { --c-accent: var(--arc-mint); }
+.accent-teal { --c-accent: var(--arc-teal); }
+.accent-cyan { --c-accent: var(--arc-cyan); }
+.accent-sky { --c-accent: var(--arc-sky); }
+.accent-blue { --c-accent: var(--arc-blue); }
+.accent-indigo { --c-accent: var(--arc-indigo); }
+.accent-lavender { --c-accent: var(--arc-lavender); }
+.accent-purple { --c-accent: var(--arc-purple); }
+.accent-berry { --c-accent: var(--arc-berry); }
+.accent-pink { --c-accent: var(--arc-pink); }
+.accent-rose { --c-accent: var(--arc-rose); }
+.accent-slate { --c-accent: var(--arc-slate); }
+.accent-gray { --c-accent: var(--arc-gray); }
+.accent-plum { --c-accent: var(--arc-plum); }
+.accent-sage { --c-accent: var(--arc-sage); }
+
+/* ── Полоса сверху: edge- */
+.edge-red { --edge-c: var(--arc-red); }
+.edge-coral { --edge-c: var(--arc-coral); }
+.edge-orange { --edge-c: var(--arc-orange); }
+.edge-peach { --edge-c: var(--arc-peach); }
+.edge-amber { --edge-c: var(--arc-amber); }
+.edge-sand { --edge-c: var(--arc-sand); }
+.edge-olive { --edge-c: var(--arc-olive); }
+.edge-lime { --edge-c: var(--arc-lime); }
+.edge-green { --edge-c: var(--arc-green); }
+.edge-mint { --edge-c: var(--arc-mint); }
+.edge-teal { --edge-c: var(--arc-teal); }
+.edge-cyan { --edge-c: var(--arc-cyan); }
+.edge-sky { --edge-c: var(--arc-sky); }
+.edge-blue { --edge-c: var(--arc-blue); }
+.edge-indigo { --edge-c: var(--arc-indigo); }
+.edge-lavender { --edge-c: var(--arc-lavender); }
+.edge-purple { --edge-c: var(--arc-purple); }
+.edge-berry { --edge-c: var(--arc-berry); }
+.edge-pink { --edge-c: var(--arc-pink); }
+.edge-rose { --edge-c: var(--arc-rose); }
+.edge-slate { --edge-c: var(--arc-slate); }
+.edge-gray { --edge-c: var(--arc-gray); }
+.edge-plum { --edge-c: var(--arc-plum); }
+.edge-sage { --edge-c: var(--arc-sage); }
+
+/* ── Доски: kanban- */
+.kanban-red { --c-board: var(--arc-red); }
+.kanban-coral { --c-board: var(--arc-coral); }
+.kanban-orange { --c-board: var(--arc-orange); }
+.kanban-peach { --c-board: var(--arc-peach); }
+.kanban-amber { --c-board: var(--arc-amber); }
+.kanban-sand { --c-board: var(--arc-sand); }
+.kanban-olive { --c-board: var(--arc-olive); }
+.kanban-lime { --c-board: var(--arc-lime); }
+.kanban-green { --c-board: var(--arc-green); }
+.kanban-mint { --c-board: var(--arc-mint); }
+.kanban-teal { --c-board: var(--arc-teal); }
+.kanban-cyan { --c-board: var(--arc-cyan); }
+.kanban-sky { --c-board: var(--arc-sky); }
+.kanban-blue { --c-board: var(--arc-blue); }
+.kanban-indigo { --c-board: var(--arc-indigo); }
+.kanban-lavender { --c-board: var(--arc-lavender); }
+.kanban-purple { --c-board: var(--arc-purple); }
+.kanban-berry { --c-board: var(--arc-berry); }
+.kanban-pink { --c-board: var(--arc-pink); }
+.kanban-rose { --c-board: var(--arc-rose); }
+.kanban-slate { --c-board: var(--arc-slate); }
+.kanban-gray { --c-board: var(--arc-gray); }
+.kanban-plum { --c-board: var(--arc-plum); }
+.kanban-sage { --c-board: var(--arc-sage); }
+
+/* ── Callout через |: >[!note|red] */
+[data-callout-metadata*="red"] { --c: var(--arc-red); }
+[data-callout-metadata*="coral"] { --c: var(--arc-coral); }
+[data-callout-metadata*="orange"] { --c: var(--arc-orange); }
+[data-callout-metadata*="peach"] { --c: var(--arc-peach); }
+[data-callout-metadata*="amber"] { --c: var(--arc-amber); }
+[data-callout-metadata*="sand"] { --c: var(--arc-sand); }
+[data-callout-metadata*="olive"] { --c: var(--arc-olive); }
+[data-callout-metadata*="lime"] { --c: var(--arc-lime); }
+[data-callout-metadata*="green"] { --c: var(--arc-green); }
+[data-callout-metadata*="mint"] { --c: var(--arc-mint); }
+[data-callout-metadata*="teal"] { --c: var(--arc-teal); }
+[data-callout-metadata*="cyan"] { --c: var(--arc-cyan); }
+[data-callout-metadata*="sky"] { --c: var(--arc-sky); }
+[data-callout-metadata*="blue"] { --c: var(--arc-blue); }
+[data-callout-metadata*="indigo"] { --c: var(--arc-indigo); }
+[data-callout-metadata*="lavender"] { --c: var(--arc-lavender); }
+[data-callout-metadata*="purple"] { --c: var(--arc-purple); }
+[data-callout-metadata*="berry"] { --c: var(--arc-berry); }
+[data-callout-metadata*="pink"] { --c: var(--arc-pink); }
+[data-callout-metadata*="rose"] { --c: var(--arc-rose); }
+[data-callout-metadata*="slate"] { --c: var(--arc-slate); }
+[data-callout-metadata*="gray"] { --c: var(--arc-gray); }
+[data-callout-metadata*="plum"] { --c: var(--arc-plum); }
+[data-callout-metadata*="sage"] { --c: var(--arc-sage); }

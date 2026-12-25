@@ -1,0 +1,114 @@
+/* ── текст ── */
+.note article { font-size: 1.0625rem; line-height: 1.68; color: var(--ink); overflow-wrap: break-word; }
+.note article > :first-child, .note .markdown-rendered > :first-child { margin-top: 0; }
+.note article p, .note article li { color: inherit; line-height: inherit; }
+.note article p { margin: 0 0 1.1rem; }
+.note article :is(ul, ol) { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+.note article li { margin: .35rem 0; }
+.note article li > p { margin: 0 0 .35rem; }
+.note article strong { font-weight: 600; color: inherit; }
+.note article hr { height: 1px; margin: 3rem 0; border: 0; background: var(--line); }
+.note article a { background: none; padding: 0; font-weight: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: .2em; }
+.note article a:hover { text-decoration-color: currentColor; }
+.note article h1, .note article h2, .note article h3, .note article h4, .note article h5, .note article h6 { color: var(--ink); font-weight: 600; line-height: 1.3; text-wrap: balance; letter-spacing: 0; opacity: 1; }
+.note article h1, .note article h2 { margin: 4rem 0 1.25rem; font-size: 1.5rem; }
+.note article h3 { margin: 2.75rem 0 1rem; font-size: 1.25rem; }
+.note article h4 { margin: 2.25rem 0 .85rem; font-size: 1.125rem; }
+.note article :is(h5, h6) { margin: 2.5rem 0 .85rem; font-size: 1.0625rem; }
+.note article hr + h2 { margin-top: 0; }
+/* «Определение 1.1 Название»: вид на своей строке, название ниже */
+.note article h5 > [class^="m-"] { display: block; margin-bottom: .1rem; font-size: .875rem; font-weight: 600; letter-spacing: 0; }
+.note article mark, .note article .text-highlight { padding: .05em .2em; border-radius: 4px; color: inherit; background: color-mix(in srgb, var(--mk, var(--c, var(--arc-amber))) 26%, transparent); }
+.link-gone { border-bottom: 1px dotted var(--ink-2); }
+.note article small { font-size: .875em; color: var(--ink-2); }
+
+/* ── цитаты и callouts ── */
+.note article blockquote { margin: 0 0 1.5rem; padding: 0 0 0 1.15rem; border-left: 2px solid var(--line); color: var(--ink-2); }
+.note article blockquote > :last-child { margin-bottom: 0; }
+.note article blockquote.callout, .note article .callout {
+  --tone: var(--arc-slate); --color: var(--tone); --border: transparent; --bg: transparent;
+  margin: 0 0 1.5rem; padding: 0; border: 0; border-radius: 12px; overflow: hidden; color: var(--ink);
+  background: color-mix(in srgb, var(--tone) var(--shade), var(--raised));
+}
+.callout[data-callout="tip"], .callout[data-callout="hint"], .callout[data-callout="important"] { --tone: var(--arc-teal) !important; }
+.callout[data-callout="example"] { --tone: var(--arc-lavender) !important; }
+.callout:is([data-callout="info"], [data-callout="note"], [data-callout="todo"]) { --tone: var(--arc-blue) !important; }
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) { --tone: var(--arc-cyan) !important; }
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) { --tone: var(--arc-green) !important; }
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"], [data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) { --tone: var(--arc-amber) !important; }
+.callout:is([data-callout="danger"], [data-callout="error"], [data-callout="bug"], [data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) { --tone: var(--arc-red) !important; }
+.note article .callout > .callout-title { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .85rem 1.15rem; color: var(--tone) !important; font-size: .9375rem; line-height: 1.45; font-weight: 600; background: none; }
+.note article .callout > .callout-title p { margin: 0; color: inherit; font-weight: inherit; }
+.note article .callout .callout-title-inner { color: inherit; }
+.note article .callout .callout-icon { width: 1.05rem; height: 1.05rem; flex: none; color: inherit; }
+.note article .callout > .callout-content { padding: 0 1.15rem; background: none; grid-template-columns: minmax(0, 1fr); }
+.note article .callout > .callout-content > :last-child { margin-bottom: 1.1rem; }
+.note article .callout .callout { background: color-mix(in srgb, var(--tone) calc(var(--shade) + 4%), var(--raised)); }
+.note article .callout[data-callout="quote"] { background: none; border-left: 2px solid var(--line); border-radius: 0; }
+.note article .callout[data-callout="quote"] > .callout-title { padding-top: 0; }
+.note article .callout[data-callout="quote"] > .callout-content > :last-child { margin-bottom: 0; }
+/* цвет через черту: >[!note|teal] */
+.callout[data-callout-metadata*="red"] { --tone: var(--arc-red) !important; }
+.callout[data-callout-metadata*="coral"] { --tone: var(--arc-coral) !important; }
+.callout[data-callout-metadata*="orange"] { --tone: var(--arc-orange) !important; }
+.callout[data-callout-metadata*="peach"] { --tone: var(--arc-peach) !important; }
+.callout[data-callout-metadata*="amber"] { --tone: var(--arc-amber) !important; }
+.callout[data-callout-metadata*="sand"] { --tone: var(--arc-sand) !important; }
+.callout[data-callout-metadata*="olive"] { --tone: var(--arc-olive) !important; }
+.callout[data-callout-metadata*="lime"] { --tone: var(--arc-lime) !important; }
+.callout[data-callout-metadata*="green"] { --tone: var(--arc-green) !important; }
+.callout[data-callout-metadata*="mint"] { --tone: var(--arc-mint) !important; }
+.callout[data-callout-metadata*="teal"] { --tone: var(--arc-teal) !important; }
+.callout[data-callout-metadata*="cyan"] { --tone: var(--arc-cyan) !important; }
+.callout[data-callout-metadata*="sky"] { --tone: var(--arc-sky) !important; }
+.callout[data-callout-metadata*="blue"] { --tone: var(--arc-blue) !important; }
+.callout[data-callout-metadata*="indigo"] { --tone: var(--arc-indigo) !important; }
+.callout[data-callout-metadata*="lavender"] { --tone: var(--arc-lavender) !important; }
+.callout[data-callout-metadata*="purple"] { --tone: var(--arc-purple) !important; }
+.callout[data-callout-metadata*="berry"] { --tone: var(--arc-berry) !important; }
+.callout[data-callout-metadata*="pink"] { --tone: var(--arc-pink) !important; }
+.callout[data-callout-metadata*="rose"] { --tone: var(--arc-rose) !important; }
+.callout[data-callout-metadata*="slate"] { --tone: var(--arc-slate) !important; }
+.callout[data-callout-metadata*="gray"] { --tone: var(--arc-gray) !important; }
+.callout[data-callout-metadata*="plum"] { --tone: var(--arc-plum) !important; }
+.callout[data-callout-metadata*="sage"] { --tone: var(--arc-sage) !important; }
+/* рисунок с подписью */
+.note article .callout[data-callout="figure"] { --tone: var(--arc-slate); background: none; border: 1px solid var(--line); }
+.note article .callout[data-callout="multi-column"] { display: grid; gap: 1rem; background: none; }
+.note article .callout[data-callout="multi-column"] > .callout-title { display: none; }
+.note article .callout[data-callout="multi-column"] > .callout-content > .callout { margin: 0; }
+.note article .callout[data-callout="multi-column"] .callout > .callout-content { padding-bottom: 1.1rem; }
+.note article .callout[data-callout="multi-column"] .callout > .callout-content > :last-child { margin-bottom: 0; }
+@media (max-width: 600px) { .note article .callout.callout[data-callout="multi-column"] { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* ── формулы, таблицы, рисунки: широкое прокручивается внутри себя ── */
+.katex { font-size: 1.08em; }
+.nobr { white-space: nowrap; }
+.katex.is-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; scrollbar-width: thin; }
+.math-block, .drawing, .table-container { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.math-block { margin: 1.25rem 0 1.4rem; padding: .3rem 0; }
+.math-block > .katex-display { margin: 0; min-width: max-content; }
+.math-block > .katex-display > .katex { padding: 0 2px; }
+.drawing { margin: 1.25rem 0; }
+.drawing > svg { height: auto; }
+.table-container { margin: 0 0 1.5rem; }
+.note article table { width: auto; min-width: min(100%, 24rem); margin: 0; padding: 0; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+.note article :is(th, td) { padding: .6rem .9rem; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.note article th { font-weight: 600; border-bottom-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.note article :is(th, td):first-child { padding-left: 0; }
+.note article .callout tr:last-child td { border-bottom: 0; }
+.note article img { max-width: 100%; border-radius: 8px; }
+
+/* ── код ── */
+.note article :not(pre) > code { padding: .12em .35em; border-radius: 5px; background: var(--sunken); color: inherit; font-size: .88em; }
+.note article figure[data-rehype-pretty-code-figure] { margin: 0 0 1.5rem; }
+.note article pre { margin: 0 0 1.5rem; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); overflow-x: auto; }
+.note article figure pre { margin: 0; }
+.note article pre > code { padding: 1rem 1.15rem; font-size: .875rem; line-height: 1.6; tab-size: 4; background: none; counter-reset: none; }
+.note article .callout pre { border-color: transparent; background: var(--page); }
+
+.note article code > [data-line]::before { display: none !important; }
+.note article code > [data-line] { padding: 0; border: 0; }
+
+/* ── приёмы из arc-text.css ── */
+.spoiler { cursor: pointer; }

@@ -1,0 +1,68 @@
+/* ==========================================================================
+   ПАТЧ ДЛЯ "MCL Multi Column.css"
+   MCL из коробки поддерживает жёсткую grid-сетку только для 3 колонок
+   (data-callout-metadata*="col3" зашит в самом MCL). col2/col4/col5 у него
+   есть только в отдельном "icons"-режиме (проценты, не grid).
+   Этот файл добавляет НАСТОЯЩИЙ grid для col2/col4/col5, по аналогии с col3.
+
+   НЕ сливать в сам MCL-файл: MCL — сторонний, обновляемый сниппет
+   (~600 строк), а это - маленький локальный патч поверх него. Раздельно
+   их проще поддерживать при обновлении MCL с апстрима.
+   ========================================================================== */
+
+/* Для 2 колонок */
+div[data-callout="multi-column"][data-callout-metadata*="col2"]:not([data-callout-metadata*="icons"]).callout {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+/* Для 3 колонок */
+div[data-callout="multi-column"][data-callout-metadata*="col3"]:not([data-callout-metadata*="icons"]).callout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/* Для 4 колонок */
+div[data-callout="multi-column"][data-callout-metadata*="col4"]:not([data-callout-metadata*="icons"]).callout {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Для 5 колонок */
+div[data-callout="multi-column"][data-callout-metadata*="col5"]:not([data-callout-metadata*="icons"]).callout {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+/* Центрирование заголовка для ВСЕХ multi-column callout'ов */
+div[data-callout="multi-column"]:not([data-callout-metadata*="icons"]).callout .callout-title {
+    grid-column: 1 / -1;
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+/* Если нужно скрыть иконку */
+div[data-callout="multi-column"]:not([data-callout-metadata*="icons"]).callout .callout-title .callout-icon {
+    display: none;
+}
+
+/* Для содержимого callout'а - чтобы не было смещения */
+div[data-callout="multi-column"]:not([data-callout-metadata*="icons"]).callout .callout-content {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: inherit;
+    gap: inherit;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+/* Убираем лишние отступы у параграфов внутри */
+div[data-callout="multi-column"]:not([data-callout-metadata*="icons"]).callout .callout-content p {
+    margin: 0;
+    padding: 0;
+}

@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Чтобы добавить конспект или предмет, этот файл менять не нужно.
+configuration:
+  pageTitle: Конспекты
+  enableSPA: true
+  enablePopovers: false
+  prefetch: off
+  analytics: null
+  locale: ru-RU
+  baseUrl: arcash3nka.github.io/idkmath # при деплое подставляется сам
+  ignorePatterns:
+    - .obsidian
+    - .trash
+    - "**/.DS_Store"
+  theme:
+    fontOrigin: local
+    typography:
+      header: Golos Text
+      body: Golos Text
+      code: JetBrains Mono
+    colors:
+      lightMode:
+        light: "#f7f8f8"
+        lightgray: "#dfe4e4"
+        gray: "#5a6468"
+        darkgray: "#24292c"
+        dark: "#24292c"
+        secondary: "#2b7168"
+        tertiary: "#2b7168"
+        highlight: rgba(43, 113, 104, 0.08)
+        textHighlight: "#eadcae88"
+      darkMode:
+        light: "#17191b"
+        lightgray: "#31373a"
+        gray: "#9ba5a8"
+        darkgray: "#dde1e2"
+        dark: "#dde1e2"
+        secondary: "#85c3b8"
+        tertiary: "#85c3b8"
+        highlight: rgba(133, 195, 184, 0.1)
+        textHighlight: "#6b5d2f88"
+  links:
+    markdownLinkResolution: shortest
+    externalLinkIcon: false
+  contentIndex:
+    enableSiteMap: false
+    enableRSS: false
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    options:
+      defaultDateType: modified
+      priority: [git, filesystem]
+    order: 10
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    options:
+      enableCheckbox: true
+      parseTags: false
+      blockWrappers: false
+      math: true
+    order: 40
+  - source: ./plugins/viz
+    enabled: true
+    order: 45
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    options:
+      theme:
+        light: github-light
+        dark: github-dark-dimmed
+      keepBackground: false
+    order: 60
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: ./plugins/stud
+    enabled: true
+    order: 90
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/search"
+    enabled: true
+    options:
+      enablePreview: false
+    layout:
+      position: header
+      priority: 10
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: header
+      priority: 20
+layout:
+  byPageType:
+    content:
+      template: stud
+    folder:
+      template: stud
+    "404":
+      template: stud

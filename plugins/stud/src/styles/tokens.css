@@ -1,0 +1,108 @@
+/* Цвета сайта. Сниппеты и рисунки берут цвета из --arc-*, здесь они привязаны к теме.
+   :root:root — чтобы перевесить светлую тему сниппетов. */
+:root:root {
+  --page: #f7f8f8;
+  --raised: #ffffff;
+  --sunken: #eef1f1;
+  --ink: #24292c;
+  --ink-2: #5a6468;
+  --line: #dfe4e4;
+  --accent: #2b7168;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0ecea;
+  --good: #3f7650;
+  --good-soft: #e3efe6;
+  --bad: #a5483f;
+  --bad-soft: #f6e6e3;
+  --shade: 7%;
+
+  --arc-red: #b4504b;
+  --arc-coral: #b75f45;
+  --arc-orange: #b0692c;
+  --arc-peach: #a9703f;
+  --arc-amber: #967020;
+  --arc-sand: #867040;
+  --arc-olive: #6c7634;
+  --arc-lime: #5f7c33;
+  --arc-green: #467f4b;
+  --arc-mint: #35806a;
+  --arc-teal: #2b7f7d;
+  --arc-cyan: #2c7d95;
+  --arc-sky: #3478a6;
+  --arc-blue: #4170b4;
+  --arc-indigo: #5b68b3;
+  --arc-lavender: #7260ae;
+  --arc-purple: #7f5aa6;
+  --arc-berry: #98507f;
+  --arc-pink: #a94f86;
+  --arc-rose: #ad4f63;
+  --arc-slate: #56667a;
+  --arc-gray: #69707a;
+  --arc-plum: #8a5796;
+  --arc-sage: #557b4a;
+
+  --font-ui: var(--bodyFont);
+  --font-interface: var(--bodyFont);
+  --font-monospace: var(--codeFont);
+  --text-normal: var(--ink);
+}
+:root:root[saved-theme="dark"] {
+  --page: #17191b;
+  --raised: #1e2123;
+  --sunken: #232729;
+  --ink: #dde1e2;
+  --ink-2: #9ba5a8;
+  --line: #31373a;
+  --accent: #85c3b8;
+  --accent-ink: #14201e;
+  --accent-soft: #243330;
+  --good: #95c9a2;
+  --good-soft: #223027;
+  --bad: #e3a096;
+  --bad-soft: #372624;
+  --shade: 9%;
+
+  --arc-red: #e39a95;
+  --arc-coral: #e5a48e;
+  --arc-orange: #e2ae82;
+  --arc-peach: #e3b996;
+  --arc-amber: #dcc283;
+  --arc-sand: #cfc09a;
+  --arc-olive: #b8c088;
+  --arc-lime: #b7cc90;
+  --arc-green: #9fcc9f;
+  --arc-mint: #98cfb9;
+  --arc-teal: #8fccc6;
+  --arc-cyan: #8ec7d6;
+  --arc-sky: #98c3e0;
+  --arc-blue: #9bb9e4;
+  --arc-indigo: #adb5e3;
+  --arc-lavender: #bdb0e2;
+  --arc-purple: #c6aee0;
+  --arc-berry: #d6a3c2;
+  --arc-pink: #dfaacb;
+  --arc-rose: #dfa3af;
+  --arc-slate: #a3b1c0;
+  --arc-gray: #9ca3ac;
+  --arc-plum: #cda9d6;
+  --arc-sage: #a9c99e;
+}
+:root:root {
+  --arc-bg: var(--page);
+  --arc-bg-2: var(--sunken);
+  --arc-surface: var(--sunken);
+  --arc-surface-2: color-mix(in srgb, var(--ink) 14%, var(--page));
+  --arc-text: var(--ink);
+  --arc-text-dim: var(--ink-2);
+}
+
+/* Учебные маркеры: те же смыслы, что в arc-marks.css, тон спокойнее */
+:root:root .m-def { color: var(--arc-blue) !important; }
+:root:root .m-thm { color: var(--arc-lavender) !important; }
+:root:root .m-cor { color: var(--arc-indigo) !important; }
+:root:root .m-stm { color: var(--arc-pink) !important; }
+:root:root .m-alg { color: var(--arc-green) !important; }
+:root:root .m-note { color: var(--arc-amber) !important; }
+:root:root .m-ex { color: var(--arc-coral) !important; }
+:root:root .m-law { color: var(--arc-orange) !important; }
+:root:root .m-voc { color: var(--arc-teal) !important; }

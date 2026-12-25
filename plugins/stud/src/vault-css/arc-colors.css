@@ -1,0 +1,434 @@
+/* ==========================================================================
+   ARC COLORS — цвет на весь файл и точечно (сгенерировано, палитра — arc-core)
+
+   На весь файл (cssclasses):
+     bold-*   жирный          ital-*   курсив         mark-*   ==хайлайтер==
+     quote-*  цитаты >        link-*   ссылки         code-*   код и блоки кода
+     head-*   все заголовки   accent-* ссылки + курсор edge-*  полоса сверху панели
+   Точечно в тексте:
+     <span class="t-red">…</span>   <mark class="h-amber">…</mark>
+     <span class="t-purple chip">…</span>   >[!note|teal] …
+   ========================================================================== */
+
+/* ── Жирный ── */
+.bold-red strong,
+.bold-coral strong,
+.bold-orange strong,
+.bold-peach strong,
+.bold-amber strong,
+.bold-sand strong,
+.bold-olive strong,
+.bold-lime strong,
+.bold-green strong,
+.bold-mint strong,
+.bold-teal strong,
+.bold-cyan strong,
+.bold-sky strong,
+.bold-blue strong,
+.bold-indigo strong,
+.bold-lavender strong,
+.bold-purple strong,
+.bold-berry strong,
+.bold-pink strong,
+.bold-rose strong,
+.bold-slate strong,
+.bold-gray strong,
+.bold-plum strong,
+.bold-sage strong {
+	color: var(--c-bold) !important; font-weight: 700;
+}
+.bold-pastel strong { color: rgb(184, 143, 209) !important; font-weight: 700; }
+
+/* ── Курсив ── */
+.ital-red em,
+.ital-coral em,
+.ital-orange em,
+.ital-peach em,
+.ital-amber em,
+.ital-sand em,
+.ital-olive em,
+.ital-lime em,
+.ital-green em,
+.ital-mint em,
+.ital-teal em,
+.ital-cyan em,
+.ital-sky em,
+.ital-blue em,
+.ital-indigo em,
+.ital-lavender em,
+.ital-purple em,
+.ital-berry em,
+.ital-pink em,
+.ital-rose em,
+.ital-slate em,
+.ital-gray em,
+.ital-plum em,
+.ital-sage em {
+	color: var(--c-ital) !important;
+}
+
+/* ── Хайлайтер на весь файл ── */
+.mark-red mark,
+.mark-coral mark,
+.mark-orange mark,
+.mark-peach mark,
+.mark-amber mark,
+.mark-sand mark,
+.mark-olive mark,
+.mark-lime mark,
+.mark-green mark,
+.mark-mint mark,
+.mark-teal mark,
+.mark-cyan mark,
+.mark-sky mark,
+.mark-blue mark,
+.mark-indigo mark,
+.mark-lavender mark,
+.mark-purple mark,
+.mark-berry mark,
+.mark-pink mark,
+.mark-rose mark,
+.mark-slate mark,
+.mark-gray mark,
+.mark-plum mark,
+.mark-sage mark {
+	background: color-mix(in srgb, var(--c-mark) var(--arc-tint), transparent) !important;
+	color: var(--arc-text) !important;
+}
+/* точечно: <mark class="h-green"> */
+mark.h-red,
+mark.h-coral,
+mark.h-orange,
+mark.h-peach,
+mark.h-amber,
+mark.h-sand,
+mark.h-olive,
+mark.h-lime,
+mark.h-green,
+mark.h-mint,
+mark.h-teal,
+mark.h-cyan,
+mark.h-sky,
+mark.h-blue,
+mark.h-indigo,
+mark.h-lavender,
+mark.h-purple,
+mark.h-berry,
+mark.h-pink,
+mark.h-rose,
+mark.h-slate,
+mark.h-gray,
+mark.h-plum,
+mark.h-sage {
+	background: color-mix(in srgb, var(--c) var(--arc-tint), transparent) !important;
+	color: var(--arc-text) !important;
+}
+
+/* ── Цвет текста точечно: <span class="t-blue"> ── */
+.t-red,
+.t-coral,
+.t-orange,
+.t-peach,
+.t-amber,
+.t-sand,
+.t-olive,
+.t-lime,
+.t-green,
+.t-mint,
+.t-teal,
+.t-cyan,
+.t-sky,
+.t-blue,
+.t-indigo,
+.t-lavender,
+.t-purple,
+.t-berry,
+.t-pink,
+.t-rose,
+.t-slate,
+.t-gray,
+.t-plum,
+.t-sage {
+	color: var(--c) !important;
+}
+
+/* ── Цитаты на весь файл ── */
+.quote-red blockquote:not(.callout),
+.quote-coral blockquote:not(.callout),
+.quote-orange blockquote:not(.callout),
+.quote-peach blockquote:not(.callout),
+.quote-amber blockquote:not(.callout),
+.quote-sand blockquote:not(.callout),
+.quote-olive blockquote:not(.callout),
+.quote-lime blockquote:not(.callout),
+.quote-green blockquote:not(.callout),
+.quote-mint blockquote:not(.callout),
+.quote-teal blockquote:not(.callout),
+.quote-cyan blockquote:not(.callout),
+.quote-sky blockquote:not(.callout),
+.quote-blue blockquote:not(.callout),
+.quote-indigo blockquote:not(.callout),
+.quote-lavender blockquote:not(.callout),
+.quote-purple blockquote:not(.callout),
+.quote-berry blockquote:not(.callout),
+.quote-pink blockquote:not(.callout),
+.quote-rose blockquote:not(.callout),
+.quote-slate blockquote:not(.callout),
+.quote-gray blockquote:not(.callout),
+.quote-plum blockquote:not(.callout),
+.quote-sage blockquote:not(.callout) {
+	border-left: 3px solid var(--c-quote) !important;
+	background: color-mix(in srgb, var(--c-quote) var(--arc-tint-soft), transparent) !important;
+	border-radius: 0 var(--arc-radius-s, 8px) var(--arc-radius-s, 8px) 0;
+	padding: 0.6em 1em;
+}
+
+/* ── Callout любого цвета: >[!note|purple] ── */
+.callout[data-callout-metadata*="red"],
+.callout[data-callout-metadata*="coral"],
+.callout[data-callout-metadata*="orange"],
+.callout[data-callout-metadata*="peach"],
+.callout[data-callout-metadata*="amber"],
+.callout[data-callout-metadata*="sand"],
+.callout[data-callout-metadata*="olive"],
+.callout[data-callout-metadata*="lime"],
+.callout[data-callout-metadata*="green"],
+.callout[data-callout-metadata*="mint"],
+.callout[data-callout-metadata*="teal"],
+.callout[data-callout-metadata*="cyan"],
+.callout[data-callout-metadata*="sky"],
+.callout[data-callout-metadata*="blue"],
+.callout[data-callout-metadata*="indigo"],
+.callout[data-callout-metadata*="lavender"],
+.callout[data-callout-metadata*="purple"],
+.callout[data-callout-metadata*="berry"],
+.callout[data-callout-metadata*="pink"],
+.callout[data-callout-metadata*="rose"],
+.callout[data-callout-metadata*="slate"],
+.callout[data-callout-metadata*="gray"],
+.callout[data-callout-metadata*="plum"],
+.callout[data-callout-metadata*="sage"] {
+	border-color: color-mix(in srgb, var(--c) 50%, transparent) !important;
+	background: color-mix(in srgb, var(--c) var(--arc-tint-soft), transparent) !important;
+}
+.callout[data-callout-metadata*="red"] .callout-title,
+.callout[data-callout-metadata*="coral"] .callout-title,
+.callout[data-callout-metadata*="orange"] .callout-title,
+.callout[data-callout-metadata*="peach"] .callout-title,
+.callout[data-callout-metadata*="amber"] .callout-title,
+.callout[data-callout-metadata*="sand"] .callout-title,
+.callout[data-callout-metadata*="olive"] .callout-title,
+.callout[data-callout-metadata*="lime"] .callout-title,
+.callout[data-callout-metadata*="green"] .callout-title,
+.callout[data-callout-metadata*="mint"] .callout-title,
+.callout[data-callout-metadata*="teal"] .callout-title,
+.callout[data-callout-metadata*="cyan"] .callout-title,
+.callout[data-callout-metadata*="sky"] .callout-title,
+.callout[data-callout-metadata*="blue"] .callout-title,
+.callout[data-callout-metadata*="indigo"] .callout-title,
+.callout[data-callout-metadata*="lavender"] .callout-title,
+.callout[data-callout-metadata*="purple"] .callout-title,
+.callout[data-callout-metadata*="berry"] .callout-title,
+.callout[data-callout-metadata*="pink"] .callout-title,
+.callout[data-callout-metadata*="rose"] .callout-title,
+.callout[data-callout-metadata*="slate"] .callout-title,
+.callout[data-callout-metadata*="gray"] .callout-title,
+.callout[data-callout-metadata*="plum"] .callout-title,
+.callout[data-callout-metadata*="sage"] .callout-title {
+	color: var(--c) !important;
+}
+.callout[data-callout-metadata*="red"] .callout-icon,
+.callout[data-callout-metadata*="coral"] .callout-icon,
+.callout[data-callout-metadata*="orange"] .callout-icon,
+.callout[data-callout-metadata*="peach"] .callout-icon,
+.callout[data-callout-metadata*="amber"] .callout-icon,
+.callout[data-callout-metadata*="sand"] .callout-icon,
+.callout[data-callout-metadata*="olive"] .callout-icon,
+.callout[data-callout-metadata*="lime"] .callout-icon,
+.callout[data-callout-metadata*="green"] .callout-icon,
+.callout[data-callout-metadata*="mint"] .callout-icon,
+.callout[data-callout-metadata*="teal"] .callout-icon,
+.callout[data-callout-metadata*="cyan"] .callout-icon,
+.callout[data-callout-metadata*="sky"] .callout-icon,
+.callout[data-callout-metadata*="blue"] .callout-icon,
+.callout[data-callout-metadata*="indigo"] .callout-icon,
+.callout[data-callout-metadata*="lavender"] .callout-icon,
+.callout[data-callout-metadata*="purple"] .callout-icon,
+.callout[data-callout-metadata*="berry"] .callout-icon,
+.callout[data-callout-metadata*="pink"] .callout-icon,
+.callout[data-callout-metadata*="rose"] .callout-icon,
+.callout[data-callout-metadata*="slate"] .callout-icon,
+.callout[data-callout-metadata*="gray"] .callout-icon,
+.callout[data-callout-metadata*="plum"] .callout-icon,
+.callout[data-callout-metadata*="sage"] .callout-icon {
+	color: var(--c) !important;
+}
+
+/* ── Ссылки ── */
+.link-red .internal-link, .link-red .external-link, .link-red .cm-hmd-internal-link,
+.link-coral .internal-link, .link-coral .external-link, .link-coral .cm-hmd-internal-link,
+.link-orange .internal-link, .link-orange .external-link, .link-orange .cm-hmd-internal-link,
+.link-peach .internal-link, .link-peach .external-link, .link-peach .cm-hmd-internal-link,
+.link-amber .internal-link, .link-amber .external-link, .link-amber .cm-hmd-internal-link,
+.link-sand .internal-link, .link-sand .external-link, .link-sand .cm-hmd-internal-link,
+.link-olive .internal-link, .link-olive .external-link, .link-olive .cm-hmd-internal-link,
+.link-lime .internal-link, .link-lime .external-link, .link-lime .cm-hmd-internal-link,
+.link-green .internal-link, .link-green .external-link, .link-green .cm-hmd-internal-link,
+.link-mint .internal-link, .link-mint .external-link, .link-mint .cm-hmd-internal-link,
+.link-teal .internal-link, .link-teal .external-link, .link-teal .cm-hmd-internal-link,
+.link-cyan .internal-link, .link-cyan .external-link, .link-cyan .cm-hmd-internal-link,
+.link-sky .internal-link, .link-sky .external-link, .link-sky .cm-hmd-internal-link,
+.link-blue .internal-link, .link-blue .external-link, .link-blue .cm-hmd-internal-link,
+.link-indigo .internal-link, .link-indigo .external-link, .link-indigo .cm-hmd-internal-link,
+.link-lavender .internal-link, .link-lavender .external-link, .link-lavender .cm-hmd-internal-link,
+.link-purple .internal-link, .link-purple .external-link, .link-purple .cm-hmd-internal-link,
+.link-berry .internal-link, .link-berry .external-link, .link-berry .cm-hmd-internal-link,
+.link-pink .internal-link, .link-pink .external-link, .link-pink .cm-hmd-internal-link,
+.link-rose .internal-link, .link-rose .external-link, .link-rose .cm-hmd-internal-link,
+.link-slate .internal-link, .link-slate .external-link, .link-slate .cm-hmd-internal-link,
+.link-gray .internal-link, .link-gray .external-link, .link-gray .cm-hmd-internal-link,
+.link-plum .internal-link, .link-plum .external-link, .link-plum .cm-hmd-internal-link,
+.link-sage .internal-link, .link-sage .external-link, .link-sage .cm-hmd-internal-link {
+	color: var(--c-link) !important;
+	text-decoration-color: color-mix(in srgb, var(--c-link) 40%, transparent) !important;
+}
+
+/* ── Код: строчный и блоки ── */
+.code-red :not(pre) > code,
+.code-coral :not(pre) > code,
+.code-orange :not(pre) > code,
+.code-peach :not(pre) > code,
+.code-amber :not(pre) > code,
+.code-sand :not(pre) > code,
+.code-olive :not(pre) > code,
+.code-lime :not(pre) > code,
+.code-green :not(pre) > code,
+.code-mint :not(pre) > code,
+.code-teal :not(pre) > code,
+.code-cyan :not(pre) > code,
+.code-sky :not(pre) > code,
+.code-blue :not(pre) > code,
+.code-indigo :not(pre) > code,
+.code-lavender :not(pre) > code,
+.code-purple :not(pre) > code,
+.code-berry :not(pre) > code,
+.code-pink :not(pre) > code,
+.code-rose :not(pre) > code,
+.code-slate :not(pre) > code,
+.code-gray :not(pre) > code,
+.code-plum :not(pre) > code,
+.code-sage :not(pre) > code {
+	color: var(--c-code) !important;
+	background: color-mix(in srgb, var(--c-code) 12%, transparent) !important;
+	border-radius: 5px; padding: 0.1em 0.35em;
+}
+.code-red pre,
+.code-coral pre,
+.code-orange pre,
+.code-peach pre,
+.code-amber pre,
+.code-sand pre,
+.code-olive pre,
+.code-lime pre,
+.code-green pre,
+.code-mint pre,
+.code-teal pre,
+.code-cyan pre,
+.code-sky pre,
+.code-blue pre,
+.code-indigo pre,
+.code-lavender pre,
+.code-purple pre,
+.code-berry pre,
+.code-pink pre,
+.code-rose pre,
+.code-slate pre,
+.code-gray pre,
+.code-plum pre,
+.code-sage pre {
+	border-left: 3px solid var(--c-code) !important;
+	background: color-mix(in srgb, var(--c-code) 7%, var(--code-background, transparent)) !important;
+	border-radius: 0 10px 10px 0 !important;
+}
+
+/* ── Все заголовки одним цветом ── */
+.head-red :is(h1, h2, h3, h4, h5, h6), .head-red .inline-title,
+.head-coral :is(h1, h2, h3, h4, h5, h6), .head-coral .inline-title,
+.head-orange :is(h1, h2, h3, h4, h5, h6), .head-orange .inline-title,
+.head-peach :is(h1, h2, h3, h4, h5, h6), .head-peach .inline-title,
+.head-amber :is(h1, h2, h3, h4, h5, h6), .head-amber .inline-title,
+.head-sand :is(h1, h2, h3, h4, h5, h6), .head-sand .inline-title,
+.head-olive :is(h1, h2, h3, h4, h5, h6), .head-olive .inline-title,
+.head-lime :is(h1, h2, h3, h4, h5, h6), .head-lime .inline-title,
+.head-green :is(h1, h2, h3, h4, h5, h6), .head-green .inline-title,
+.head-mint :is(h1, h2, h3, h4, h5, h6), .head-mint .inline-title,
+.head-teal :is(h1, h2, h3, h4, h5, h6), .head-teal .inline-title,
+.head-cyan :is(h1, h2, h3, h4, h5, h6), .head-cyan .inline-title,
+.head-sky :is(h1, h2, h3, h4, h5, h6), .head-sky .inline-title,
+.head-blue :is(h1, h2, h3, h4, h5, h6), .head-blue .inline-title,
+.head-indigo :is(h1, h2, h3, h4, h5, h6), .head-indigo .inline-title,
+.head-lavender :is(h1, h2, h3, h4, h5, h6), .head-lavender .inline-title,
+.head-purple :is(h1, h2, h3, h4, h5, h6), .head-purple .inline-title,
+.head-berry :is(h1, h2, h3, h4, h5, h6), .head-berry .inline-title,
+.head-pink :is(h1, h2, h3, h4, h5, h6), .head-pink .inline-title,
+.head-rose :is(h1, h2, h3, h4, h5, h6), .head-rose .inline-title,
+.head-slate :is(h1, h2, h3, h4, h5, h6), .head-slate .inline-title,
+.head-gray :is(h1, h2, h3, h4, h5, h6), .head-gray .inline-title,
+.head-plum :is(h1, h2, h3, h4, h5, h6), .head-plum .inline-title,
+.head-sage :is(h1, h2, h3, h4, h5, h6), .head-sage .inline-title {
+	color: var(--c-head) !important;
+}
+
+/* ── Акцент заметки: ссылки + курсор ── */
+.markdown-preview-view.accent-red .internal-link, .markdown-source-view.accent-red .internal-link,
+.markdown-preview-view.accent-coral .internal-link, .markdown-source-view.accent-coral .internal-link,
+.markdown-preview-view.accent-orange .internal-link, .markdown-source-view.accent-orange .internal-link,
+.markdown-preview-view.accent-peach .internal-link, .markdown-source-view.accent-peach .internal-link,
+.markdown-preview-view.accent-amber .internal-link, .markdown-source-view.accent-amber .internal-link,
+.markdown-preview-view.accent-sand .internal-link, .markdown-source-view.accent-sand .internal-link,
+.markdown-preview-view.accent-olive .internal-link, .markdown-source-view.accent-olive .internal-link,
+.markdown-preview-view.accent-lime .internal-link, .markdown-source-view.accent-lime .internal-link,
+.markdown-preview-view.accent-green .internal-link, .markdown-source-view.accent-green .internal-link,
+.markdown-preview-view.accent-mint .internal-link, .markdown-source-view.accent-mint .internal-link,
+.markdown-preview-view.accent-teal .internal-link, .markdown-source-view.accent-teal .internal-link,
+.markdown-preview-view.accent-cyan .internal-link, .markdown-source-view.accent-cyan .internal-link,
+.markdown-preview-view.accent-sky .internal-link, .markdown-source-view.accent-sky .internal-link,
+.markdown-preview-view.accent-blue .internal-link, .markdown-source-view.accent-blue .internal-link,
+.markdown-preview-view.accent-indigo .internal-link, .markdown-source-view.accent-indigo .internal-link,
+.markdown-preview-view.accent-lavender .internal-link, .markdown-source-view.accent-lavender .internal-link,
+.markdown-preview-view.accent-purple .internal-link, .markdown-source-view.accent-purple .internal-link,
+.markdown-preview-view.accent-berry .internal-link, .markdown-source-view.accent-berry .internal-link,
+.markdown-preview-view.accent-pink .internal-link, .markdown-source-view.accent-pink .internal-link,
+.markdown-preview-view.accent-rose .internal-link, .markdown-source-view.accent-rose .internal-link,
+.markdown-preview-view.accent-slate .internal-link, .markdown-source-view.accent-slate .internal-link,
+.markdown-preview-view.accent-gray .internal-link, .markdown-source-view.accent-gray .internal-link,
+.markdown-preview-view.accent-plum .internal-link, .markdown-source-view.accent-plum .internal-link,
+.markdown-preview-view.accent-sage .internal-link, .markdown-source-view.accent-sage .internal-link {
+	color: var(--c-accent) !important;
+}
+.markdown-source-view.accent-red,
+.markdown-source-view.accent-coral,
+.markdown-source-view.accent-orange,
+.markdown-source-view.accent-peach,
+.markdown-source-view.accent-amber,
+.markdown-source-view.accent-sand,
+.markdown-source-view.accent-olive,
+.markdown-source-view.accent-lime,
+.markdown-source-view.accent-green,
+.markdown-source-view.accent-mint,
+.markdown-source-view.accent-teal,
+.markdown-source-view.accent-cyan,
+.markdown-source-view.accent-sky,
+.markdown-source-view.accent-blue,
+.markdown-source-view.accent-indigo,
+.markdown-source-view.accent-lavender,
+.markdown-source-view.accent-purple,
+.markdown-source-view.accent-berry,
+.markdown-source-view.accent-pink,
+.markdown-source-view.accent-rose,
+.markdown-source-view.accent-slate,
+.markdown-source-view.accent-gray,
+.markdown-source-view.accent-plum,
+.markdown-source-view.accent-sage {
+	caret-color: var(--c-accent);
+}

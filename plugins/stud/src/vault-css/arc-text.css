@@ -1,0 +1,168 @@
+/* ==========================================================================
+   ARC TEXT — цветные выделения: жирный, хайлайтер, цитаты
+
+   Работает на двух уровнях:
+
+   1. НА ВЕСЬ ФАЙЛ — класс в свойствах, красит все элементы разом:
+        cssclasses:
+          - bold-purple     все **жирные** фиолетовые
+          - mark-amber      все ==выделения== янтарные
+          - quote-teal      все > цитаты бирюзовые
+
+   2. ТОЧЕЧНО — прямо в тексте, разные цвета в одной заметке:
+        <span class="t-red">красный текст</span>
+        <mark class="h-green">зелёный хайлайтер</mark>
+        >[!note|purple] цветной callout
+
+   Цвета — 22 из палитры arc-core. Классы на весь файл и точечные
+   цвета теперь в arc-colors.css; здесь — вид хайлайтера, капсулы,
+   спойлер, клавиши и прочие приёмы.
+
+   Требует arc-core.css.
+   ========================================================================== */
+
+
+/* 1. ЖИРНЫЙ, курсив, ссылки, код, заголовки по цветам — в arc-colors.css */
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2. ХАЙЛАЙТЕР  ==текст==
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Базовый вид маркера — мягкая подложка, скруглённая, без резких краёв */
+mark,
+.markdown-rendered mark {
+	border-radius: 4px;
+	padding: 0.08em 0.3em;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+/* Хайлайтер на весь файл (mark-*) и точечно (h-*) — в arc-colors.css */
+
+/* Вариант "маркер по нижней половине" — как настоящим текстовыделителем.
+   <mark class="h-amber underline-mark">текст</mark> */
+mark.underline-mark {
+	background: linear-gradient(
+		to top,
+		color-mix(in srgb, var(--c, var(--arc-amber)) 45%, transparent) 0%,
+		color-mix(in srgb, var(--c, var(--arc-amber)) 45%, transparent) 45%,
+		transparent 45%
+	) !important;
+	border-radius: 0;
+	padding: 0 0.15em;
+}
+
+/* Обводка вместо заливки: <mark class="h-red outline-mark">текст</mark> */
+mark.outline-mark {
+	background: transparent !important;
+	border: 1px solid var(--c, var(--arc-red));
+	color: var(--c, var(--arc-red)) !important;
+	padding: 0.02em 0.35em;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   3. ЦВЕТ ТЕКСТА ТОЧЕЧНО
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* <span class="t-blue">синий текст</span> — правило в arc-colors.css */
+
+/* Жирный вариант: <span class="t-red b">важно</span> */
+.b, [class*="t-"].b {
+	font-weight: 700;
+}
+
+/* Плашка-бейдж: <span class="t-green chip">готово</span> */
+.chip {
+	background: color-mix(in srgb, var(--c, var(--arc-gray)) var(--arc-tint), transparent);
+	border: 1px solid color-mix(in srgb, var(--c, var(--arc-gray)) 45%, transparent);
+	border-radius: 20px;
+	padding: 0.1em 0.7em;
+	font-size: 0.85em;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+
+/* 4. Цитаты (quote-*) и callout любого цвета (>[!note|red]) — в arc-colors.css */
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. ДОПОЛНИТЕЛЬНЫЕ ПРИЁМЫ
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* СПОЙЛЕР — текст закрыт, открывается при наведении.
+   Для самопроверки: закрываешь ответ, вспоминаешь, наводишь и сверяешь.
+   <span class="spoiler">ответ: 42</span>                                     */
+.spoiler {
+	background: var(--arc-surface-2);
+	color: transparent !important;
+	border-radius: 4px;
+	padding: 0.05em 0.3em;
+	transition: color .15s ease, background .15s ease;
+	cursor: help;
+}
+.spoiler:hover {
+	background: color-mix(in srgb, var(--arc-surface-2) 40%, transparent);
+	color: var(--arc-text) !important;
+}
+
+/* Подчёркивание и зачёркивание в цвет */
+.u-line {
+	text-decoration: underline;
+	text-decoration-color: var(--c, var(--arc-blue));
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+.s-line {
+	text-decoration: line-through;
+	text-decoration-color: var(--c, var(--arc-red));
+	opacity: .65;
+}
+
+/* Клавиша: <span class="kbd">Ctrl</span> */
+.kbd {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.85em;
+	background: var(--arc-surface);
+	border: 1px solid var(--arc-surface-2);
+	border-bottom-width: 2px;
+	border-radius: 5px;
+	padding: 0.1em 0.45em;
+	white-space: nowrap;
+}
+
+/* Крупная выделенная мысль — для главного вывода в конспекте.
+   <p class="lead">Главный смысл темы одной фразой</p>                        */
+.lead {
+	font-size: 1.15em;
+	line-height: 1.6;
+	color: var(--arc-text);
+	border-left: 3px solid var(--c, var(--arc-purple));
+	background: color-mix(in srgb, var(--c, var(--arc-purple)) 8%, transparent);
+	padding: 0.8em 1.2em;
+	border-radius: 0 var(--arc-radius-s) var(--arc-radius-s) 0;
+	margin: 1.2em 0;
+}
+
+/* ══ ТЕКСТ КОНСПЕКТА в стиле главной — класс arc-note ставит шапка (conspect-head) ══
+   Заголовки спокойные, тип блока — капсулой, код, таблицы и рамки — островками.
+   Цвета маркеров — из arc-marks, акцент — из пресета th-* (--hd2). */
+.arc-note.arc-note { --nt: color-mix(in srgb, var(--text-normal) 5%, transparent); --nl: color-mix(in srgb, var(--text-normal) 13%, transparent); }
+/* название уже в шапке: «# …» в чтении не повторяем (не display: none — Obsidian меряет разделы по положению) */
+.markdown-preview-view.arc-note-h1 .el-h1 { height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; visibility: hidden !important; }
+.arc-note.arc-note h2 { margin: 2.1em 0 .8em; padding: 1.1em 0 0; border: 0; border-top: 1px solid var(--nl); border-radius: 0; background: none; font-size: 1.6em; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
+.arc-note.arc-note h3 { margin: 1.7em 0 .6em; font-size: 1.28em; font-weight: 700; line-height: 1.35; }
+.arc-note.arc-note h5 { margin: 1.9em 0 .7em; padding: 0; background: none; font-size: 1.12em; font-weight: 700; line-height: 1.5; color: var(--text-normal); }
+.arc-note.arc-note h5 > :is(.m-def, .m-thm, .m-cor, .m-stm, .m-alg, .m-note, .m-ex, .m-law, .m-voc):first-child { display: inline-block; margin-right: .55em; padding: .16em .8em; border-radius: 999px; font-size: .84em; line-height: 1.5; vertical-align: .06em; background: color-mix(in srgb, currentColor 15%, transparent); }
+.markdown-preview-view.arc-note.arc-note pre:not(.frontmatter) { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--nl); background: var(--nt); }
+.markdown-preview-view.arc-note.arc-note :not(pre) > code { padding: .14em .45em; border-radius: 7px; background: var(--nt); }
+.markdown-preview-view.arc-note.arc-note blockquote { margin-inline: 0; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--nl); border-left-width: 1px; background: var(--nt); }
+.markdown-preview-view.arc-note.arc-note .el-table table { overflow: hidden; border-collapse: separate; border-spacing: 0; border: 1px solid var(--nl); border-radius: 16px; }
+.markdown-preview-view.arc-note.arc-note .el-table :is(th, td) { padding: 10px 14px; border: 0; border-bottom: 1px solid var(--nl); } .markdown-preview-view.arc-note.arc-note .el-table tr > * + * { border-left: 1px solid var(--nl); } .markdown-preview-view.arc-note.arc-note .el-table tbody tr:last-child td { border-bottom: 0; }
+.markdown-preview-view.arc-note.arc-note .el-table th { font-weight: 700; background: color-mix(in srgb, var(--hd2, var(--interactive-accent)) 12%, transparent); }
+.markdown-preview-view.arc-note.arc-note .callout { border-radius: 18px; }
+.markdown-preview-view.arc-note.arc-note img:not(.emoji) { border-radius: 14px; }
+.markdown-preview-view.arc-note.arc-note hr { border: 0; border-top: 1px solid var(--nl); }
+@media print { .markdown-preview-view.arc-note-h1 .el-h1 { height: auto !important; visibility: visible !important; } }
